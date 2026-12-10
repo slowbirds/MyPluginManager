@@ -2,14 +2,13 @@ import AppKit
 import SwiftUI
 
 enum SectionID: String, CaseIterable {
-    case updates = "更新あり", all = "すべての製品", review = "要確認", managers = "管理アプリ", organize = "整理"
+    case updates = "更新あり", all = "すべての製品", review = "要確認", managers = "管理アプリ"
     var icon: String {
         switch self {
         case .updates: "arrow.up.circle"
         case .all: "square.stack.3d.up"
         case .review: "questionmark.circle"
         case .managers: "macwindow"
-        case .organize: "tray.full"
         }
     }
 }

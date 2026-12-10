@@ -34,7 +34,7 @@ struct RemovalSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(results == nil ? "ゴミ箱に移す項目を確認" : "整理の結果").font(.title2.bold())
+            Text(results == nil ? "ゴミ箱に移す項目を確認" : "削除の結果").font(.title2.bold())
             if let results {
                 let moved = results.filter { $0.status == .moved }.count
                 Text("\(moved) 件を移動 · その他 \(results.count - moved) 件")

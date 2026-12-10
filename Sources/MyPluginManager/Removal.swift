@@ -43,6 +43,11 @@ struct TrashResult: Identifiable {
     var id: String { target.id }
 }
 
+struct FinderTrashOutcome {
+    let moved: [URL]
+    let error: NSError?
+}
+
 enum Removal {
     static func issue(_ target: TrashTarget, roots: [URL]) -> String? {
         if let block = target.block { return block }
@@ -68,33 +73,66 @@ enum Removal {
     @MainActor
     static func execute(_ targets: [TrashTarget], roots: [URL],
                         move: (URL) throws -> Void = trash,
-                        protectedMove: (URL) throws -> Void = finderTrash) -> [TrashResult] {
-        var results: [TrashResult] = []
+                        protectedMove: ([URL]) -> FinderTrashOutcome = finderTrash) -> [TrashResult] {
+        var results: [TrashResult?] = []
         var seen = Set<String>()
-        var cancelled = false
+        var protected: [(index: Int, target: TrashTarget)] = []
         for target in targets where seen.insert(target.id).inserted {
+            let index = results.count
+            results.append(nil)
             let issue = issue(target, roots: roots)
-            if cancelled || issue != nil {
-                results.append(.init(target: target, status: .skipped, detail: issue ?? "操作を取り消したため未処理"))
+            if let issue {
+                results[index] = .init(target: target, status: .skipped, detail: issue)
                 continue
             }
             do {
-                do { try move(target.url) }
-                catch let error as NSError where isPermissionError(error) {
-                    if let problem = self.issue(target, roots: roots) {
-                        results.append(.init(target: target, status: .skipped, detail: problem))
-                        continue
-                    }
-                    try protectedMove(target.url)
+                if isParentWritable(target.url) {
+                    try move(target.url)
+                    results[index] = .init(target: target, status: .moved, detail: "ゴミ箱に移動しました。")
+                } else {
+                    protected.append((index, target))
                 }
-                results.append(.init(target: target, status: .moved, detail: "ゴミ箱に移動しました。"))
             } catch let error as NSError {
-                cancelled = (error.domain == NSOSStatusErrorDomain && error.code == -128)
-                    || (error.domain == NSCocoaErrorDomain && error.code == NSUserCancelledError)
-                results.append(.init(target: target, status: cancelled ? .cancelled : .failed, detail: error.localizedDescription))
+                if isPermissionError(error) {
+                    protected.append((index, target))
+                } else {
+                    results[index] = .init(target: target, status: isCancellation(error) ? .cancelled : .failed,
+                                           detail: error.localizedDescription)
+                }
             }
         }
-        return results
+
+        let current: [(index: Int, target: TrashTarget)] = protected.compactMap { entry -> (index: Int, target: TrashTarget)? in
+            guard let problem = issue(entry.target, roots: roots) else { return entry }
+            results[entry.index] = .init(target: entry.target, status: .skipped, detail: problem)
+            return nil
+        }
+        guard !current.isEmpty else { return results.compactMap { $0 } }
+
+        let outcome = protectedMove(current.map(\.target.url))
+        for entry in current {
+            var source = stat()
+            let sourceExists = lstat(entry.target.url.path, &source) == 0
+            let sourceGone = !sourceExists && errno == ENOENT
+            let identityConfirmed = outcome.moved.contains(where: { movedURL in
+                FileIdentity.read(movedURL).matchesMovedItem(entry.target.identity)
+            })
+            if sourceGone && (identityConfirmed || outcome.error == nil) {
+                results[entry.index] = .init(target: entry.target, status: .moved, detail: "Finderでゴミ箱への移動を確認しました。")
+            } else if sourceExists, let error = outcome.error, isCancellation(error) {
+                results[entry.index] = .init(target: entry.target, status: .cancelled, detail: error.localizedDescription)
+            } else if !sourceExists {
+                results[entry.index] = .init(target: entry.target, status: .failed,
+                                               detail: "移動先を確認できないため、結果を確定できませんでした。")
+            } else if outcome.error == nil {
+                results[entry.index] = .init(target: entry.target, status: .failed,
+                                               detail: "Finderの結果を確認できませんでした。")
+            } else {
+                results[entry.index] = .init(target: entry.target, status: .failed,
+                                               detail: outcome.error?.localizedDescription ?? "Finderでゴミ箱に移動できませんでした。")
+            }
+        }
+        return results.compactMap { $0 }
     }
 
     private static func isPermissionError(_ error: NSError) -> Bool {
@@ -102,31 +140,68 @@ enum Removal {
             || (error.domain == NSPOSIXErrorDomain && [Int(EACCES), Int(EPERM)].contains(error.code))
     }
 
+    private static func isCancellation(_ error: NSError) -> Bool {
+        (error.domain == NSOSStatusErrorDomain && error.code == -128)
+            || (error.domain == NSCocoaErrorDomain && error.code == NSUserCancelledError)
+    }
+
+    private static func isParentWritable(_ url: URL) -> Bool {
+        FileManager.default.isWritableFile(atPath: url.deletingLastPathComponent().path)
+    }
+
     static func trash(_ url: URL) throws {
         try FileManager.default.trashItem(at: url, resultingItemURL: nil)
     }
 
-    /// Delegate a permission-restricted move to Finder. Pass user-controlled paths
-    /// as Apple-event data, never as executable script text.
-    static func finderTrash(_ url: URL) throws {
+    /// Delegate permission-restricted moves to Finder in one user-authorized batch.
+    /// Paths are passed as Apple-event descriptors, never as executable script text.
+    static func finderTrash(_ urls: [URL]) -> FinderTrashOutcome {
         let script = NSAppleScript(source: """
-            on trashplugin(thePath)
-                set theItem to POSIX file thePath as alias
-                tell application id "com.apple.finder" to delete theItem
-            end trashplugin
+            on trashplugins(theItems)
+                set theAliases to {}
+                repeat with theItem in theItems
+                    set end of theAliases to (theItem as alias)
+                end repeat
+                tell application id "com.apple.finder"
+                    activate
+                    delete theAliases
+                end tell
+            end trashplugins
             """)
         let event = NSAppleEventDescriptor(eventClass: AEEventClass(kASAppleScriptSuite),
                                            eventID: AEEventID(kASSubroutineEvent),
                                            targetDescriptor: nil, returnID: AEReturnID(kAutoGenerateReturnID),
                                            transactionID: AETransactionID(kAnyTransactionID))
-        event.setParam(NSAppleEventDescriptor(string: "trashplugin"), forKeyword: AEKeyword(keyASSubroutineName))
+        event.setParam(NSAppleEventDescriptor(string: "trashplugins"), forKeyword: AEKeyword(keyASSubroutineName))
         let args = NSAppleEventDescriptor.list()
-        args.insert(NSAppleEventDescriptor(string: url.path), at: 1)
+        let aliases = NSAppleEventDescriptor.list()
+        for (index, url) in urls.enumerated() {
+            aliases.insert(NSAppleEventDescriptor(fileURL: url), at: index + 1)
+        }
+        args.insert(aliases, at: 1)
         event.setParam(args, forKeyword: AEKeyword(keyDirectObject))
+        // File references track an item across a same-volume rename, including
+        // a Finder-generated name when the Trash already contains a namesake.
+        let references = urls.compactMap { ($0 as NSURL).fileReferenceURL() as NSURL? }
         var info: NSDictionary?
         guard script?.executeAppleEvent(event, error: &info) != nil else {
-            throw NSError(domain: NSOSStatusErrorDomain, code: info?[NSAppleScript.errorNumber] as? Int ?? -1,
-                          userInfo: [NSLocalizedDescriptionKey: info?[NSAppleScript.errorMessage] as? String ?? "Finderでゴミ箱に移動できませんでした。"])
+            let moved = references.compactMap(\.filePathURL).filter { url in
+                guard let trash = try? FileManager.default.url(for: .trashDirectory, in: .userDomainMask,
+                                                               appropriateFor: url, create: false) else { return false }
+                return url.deletingLastPathComponent().standardizedFileURL.path == trash.standardizedFileURL.path
+            }
+            return .init(moved: moved, error: NSError(domain: NSOSStatusErrorDomain,
+                                                     code: info?[NSAppleScript.errorNumber] as? Int ?? -1,
+                                                     userInfo: [NSLocalizedDescriptionKey: info?[NSAppleScript.errorMessage] as? String ?? "Finderでゴミ箱に移動できませんでした。"]))
         }
+        return .init(moved: [], error: nil)
+    }
+}
+
+private extension Optional where Wrapped == FileIdentity {
+    func matchesMovedItem(_ original: FileIdentity?) -> Bool {
+        guard let self, let original else { return false }
+        return self.device == original.device && self.inode == original.inode
+            && self.created == original.created && self.createdNS == original.createdNS
     }
 }

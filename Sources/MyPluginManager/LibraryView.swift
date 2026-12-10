@@ -11,6 +11,7 @@ struct LibraryView: View {
     @State private var search = ""
     @State private var expanded = Set<String>()
     @State private var selected = Set<String>()
+    @State private var deleting = false
     @AppStorage("collapsedVendors.v1") private var folds = VendorFolds()
     @StateObject private var history = TrashHistory()
     @State private var showingHistory = false
@@ -19,10 +20,10 @@ struct LibraryView: View {
     private let clock = Timer.publish(every: 1800, on: .main, in: .common).autoconnect()
 
     private var mode: SectionID { section ?? .updates }
-    private var organizing: Bool { mode == .organize }
+    private var canDelete: Bool { mode != .managers }
     private var shownFormats: [PluginFormat] {
         if mode == .managers { return [.app] }
-        if organizing, let format { return [format] }
+        if deleting, let format { return [format] }
         return pluginFormats
     }
     private var visible: [LibraryRow] {
@@ -44,7 +45,6 @@ struct LibraryView: View {
                 }
                 Section("ツール") {
                     navItem(.managers)
-                    navItem(.organize)
                 }
             }
             .navigationSplitViewColumnWidth(min: 170, ideal: 185, max: 220)
@@ -62,12 +62,12 @@ struct LibraryView: View {
                     Text(mode.rawValue).font(.largeTitle.bold())
                     Text("\(itemCount) " + (mode == .review ? "確認項目" : "製品")).font(.headline).foregroundStyle(.secondary)
                     Spacer()
-                    if mode != .managers { groupControls(groups: groups) }
+                    if canDelete { groupControls(groups: groups) }
                     if model.checking || model.scanning { ProgressView().controlSize(.small) }
                     if model.checking { Text("公式版を確認中…").font(.caption).foregroundStyle(.secondary) }
                 }.padding(.horizontal, 22).padding(.top, 16)
                 HStack(spacing: 12) {
-                    if mode != .managers {
+                    if canDelete {
                         Picker("形式", selection: $format) {
                             Text("全形式").tag(nil as PluginFormat?)
                             ForEach(pluginFormats, id: \.self) { Text($0.rawValue).tag(Optional($0)) }
@@ -82,7 +82,7 @@ struct LibraryView: View {
                         }
                     }.padding(6).frame(maxWidth: 240).background(.quaternary.opacity(0.55), in: RoundedRectangle(cornerRadius: 6))
                 }.padding(.horizontal, 22).padding(.vertical, 14)
-                if organizing { selectionBar(groups: groups) }
+                if deleting { selectionBar(groups: groups) }
                 header
                 Divider()
                 if visible.isEmpty { emptyState } else {
@@ -105,6 +105,12 @@ struct LibraryView: View {
             .navigationTitle("MyPluginManager")
             .toolbar {
                 ToolbarItemGroup {
+                    if canDelete {
+                        Button(deleting ? "削除モードを終了" : "削除モード") {
+                            deleting.toggle()
+                            if !deleting { selected.removeAll() }
+                        }
+                    }
                     Button { Task { await model.scan() } } label: { Label("再スキャン", systemImage: "internaldrive") }
                         .disabled(model.scanning || preview != nil).help("インストール済みの形式と版を読み直す")
                     Button { Task { await model.check(force: true) } } label: { Label("今すぐ確認", systemImage: "arrow.clockwise") }
@@ -119,7 +125,12 @@ struct LibraryView: View {
                 Task { await model.scan(); await model.check(force: false) }
             }
         }
-        .onChange(of: section) { _, _ in format = nil; selected.removeAll(); expanded.removeAll() }
+        .onChange(of: section) { _, _ in
+            format = nil
+            deleting = false
+            selected.removeAll()
+            expanded.removeAll()
+        }
         .onChange(of: model.scanned) { _, _ in selected.removeAll() }
         .sheet(item: $preview) { plan in RemovalSheet(plan: plan, didFinish: { results in history.remember(results); Task { await model.scan() } }) }
         .sheet(isPresented: $showingHistory) { TrashHistorySheet(records: history.records) }
@@ -132,7 +143,7 @@ struct LibraryView: View {
         let count = item == .review
             ? VendorGroup.make(rows: model.rows, section: item, format: nil, search: "", selected: []).reduce(0) { $0 + $1.reviewItemCount }
             : model.rows.filter { $0.appears(in: item, format: nil) }.count
-        return Label(item.rawValue, systemImage: item.icon).badge(item == .organize ? 0 : count).tag(item)
+        return Label(item.rawValue, systemImage: item.icon).badge(count).tag(item)
     }
 
     private var emptyState: some View {
@@ -154,7 +165,7 @@ struct LibraryView: View {
             Spacer()
             if !history.records.isEmpty { Button("元の場所") { showingHistory = true } }
             Text("\(selected.count) 件選択").foregroundStyle(.secondary)
-            Button("移動する項目を確認…") {
+            Button("ゴミ箱に移す…") {
                 preview = RemovalPreview(rows: model.rows, selected: selected)
             }.disabled(selected.isEmpty).buttonStyle(.borderedProminent)
         }.padding(.horizontal, 22).padding(.bottom, 12)
@@ -174,7 +185,7 @@ struct LibraryView: View {
         HStack(spacing: 8) {
             Text("製品 / メーカー").frame(maxWidth: .infinity, alignment: .leading)
             ForEach(shownFormats, id: \.self) { f in Text(f == .app ? "アプリの版" : f.rawValue).frame(width: 96, alignment: .leading) }
-            Text(organizing ? "選択" : "更新先").frame(width: 134, alignment: .leading)
+            Text(deleting ? "選択" : "更新先").frame(width: 134, alignment: .leading)
         }.font(.caption.weight(.semibold)).foregroundStyle(.secondary)
             .padding(.horizontal, 18).padding(.vertical, 7).background(.quaternary.opacity(0.35))
     }
@@ -203,7 +214,7 @@ struct LibraryView: View {
                     formatCell(row, f).frame(width: 96, alignment: .leading)
                 }
                 Group {
-                    if organizing {
+                    if deleting {
                         let ids = Set(p.bundles.filter { shownFormats.contains($0.format) && $0.removalBlock == nil && $0.identity != nil }.map(\.id))
                         Button(ids.isSubset(of: selected) && !ids.isEmpty ? "選択を外す" : (format == nil ? "全形式を選択" : "この形式を選択")) { toggle(ids) }.disabled(ids.isEmpty)
                     } else if let dest = model.destination(p) {
@@ -221,6 +232,7 @@ struct LibraryView: View {
 
     @ViewBuilder private func vendorGroup(_ group: VendorGroup) -> some View {
         let isExpanded = folds.isExpanded(group.id, in: mode, search: search)
+        let showReviewAction = group.isManagerReview && !deleting
         HStack(spacing: 8) {
             Button {
                 folds.toggle(group.id, in: mode)
@@ -230,15 +242,15 @@ struct LibraryView: View {
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
                         .frame(width: 12)
-                    Text(group.reviewActionTitle ?? group.name).font(.headline)
-                    if !group.isManagerReview {
+                    Text(showReviewAction ? (group.reviewActionTitle ?? group.name) : (group.rows.first?.product.vendor ?? group.name)).font(.headline)
+                    if !showReviewAction {
                         Text("\(group.rows.count) 製品").font(.caption).foregroundStyle(.secondary)
                     }
                     if group.updateCount > 0 {
                         Text("更新あり \(group.updateCount)件")
                             .font(.caption.weight(.semibold)).foregroundStyle(Color.accentColor)
                     }
-                    if organizing, group.selectedCount > 0 {
+                    if deleting, group.selectedCount > 0 {
                         Text("選択中 \(group.selectedCount)件")
                             .font(.caption.weight(.semibold)).foregroundStyle(Color.accentColor)
                     }
@@ -248,16 +260,16 @@ struct LibraryView: View {
             .buttonStyle(.plain)
             .disabled(!search.isEmpty)
             .help(search.isEmpty ? "メーカーを展開または折りたたむ" : "検索中はすべて展開しています")
-            if group.isManagerReview, let product = group.rows.first?.product, let dest = model.destination(product) {
+            if showReviewAction, let product = group.rows.first?.product, let dest = model.destination(product) {
                 Button(dest.label) { model.open(product) }.controlSize(.small)
             }
         }
         .padding(.horizontal, 18).padding(.vertical, 10)
-        .background(group.isManagerReview ? Color.accentColor.opacity(0.16) : Color.secondary.opacity(0.14))
+        .background(showReviewAction ? Color.accentColor.opacity(0.16) : Color.secondary.opacity(0.14))
         .opacity(search.isEmpty ? 1 : 0.9)
         Divider().padding(.leading, 18)
         if isExpanded {
-            if group.isManagerReview {
+            if showReviewAction {
                 managerReviewDetails(group)
             } else {
                 ForEach(group.rows) { row in
@@ -294,7 +306,7 @@ struct LibraryView: View {
             let state: VersionState = states.contains { $0.state == .update } ? .update : states.contains { $0.state == .review } ? .review : .same
             let versions = Set(items.map { $0.version ?? "不明" }).sorted().joined(separator: " / ")
             VStack(alignment: .leading, spacing: 2) {
-                if organizing {
+                if deleting {
                     let ids = Set(items.filter { $0.removalBlock == nil && $0.identity != nil }.map(\.id))
                     Toggle(f.rawValue, isOn: Binding(get: { !ids.isEmpty && ids.isSubset(of: selected) }, set: { _ in toggle(ids) }))
                         .toggleStyle(.checkbox).disabled(ids.isEmpty)
@@ -317,7 +329,7 @@ struct LibraryView: View {
             ForEach(row.product.bundles) { b in
                 VStack(alignment: .leading, spacing: 2) {
                     HStack {
-                        if organizing && shownFormats.contains(b.format) {
+                        if deleting && shownFormats.contains(b.format) {
                             Toggle("選択", isOn: Binding(get: { selected.contains(b.id) }, set: { _ in toggle([b.id]) }))
                                 .toggleStyle(.checkbox).labelsHidden().disabled(b.removalBlock != nil || b.identity == nil)
                         }
@@ -326,7 +338,7 @@ struct LibraryView: View {
                     }
                     Text(b.url.path).textSelection(.enabled).foregroundStyle(.secondary)
                     if b.members.count > 1 { Text("収録プラグイン  " + b.members.joined(separator: "、")) }
-                    if let reason = b.removalBlock, organizing { Text("保留  " + reason).foregroundStyle(.orange) }
+                    if let reason = b.removalBlock, deleting { Text("保留  " + reason).foregroundStyle(.orange) }
                 }
             }
             if let url = row.product.entry?.sourceURL { Link("メーカーの公式情報", destination: url) }

@@ -17,21 +17,62 @@ final class SafetyTests: XCTestCase {
         return TrashTarget(url: bundle, format: format, identity: FileIdentity.read(bundle), block: nil)
     }
 
-    @MainActor func testSelectedFormatOnlyAndPartialFailure() throws {
-        let selected = try file("Diva.vst"), retained = try file("Diva.vst3", .vst3), denied = try file("Repro.vst")
-        let tempTrash = root.appendingPathComponent("FixtureTrash")
-        try FileManager.default.createDirectory(at: tempTrash, withIntermediateDirectories: false)
-        let result = Removal.execute([selected, denied, selected], roots: [root], move: { url in
-            if url == denied.url { throw CocoaError(.fileWriteUnknown) }
-            try FileManager.default.moveItem(at: url, to: tempTrash.appendingPathComponent(url.lastPathComponent))
-        }, protectedMove: { _ in XCTFail("Unexpected authorization") })
-        XCTAssertEqual(result.map(\.status), [.moved, .failed])
-        XCTAssertTrue(FileManager.default.fileExists(atPath: retained.id))
-        XCTAssertTrue(FileManager.default.fileExists(atPath: denied.id))
-        XCTAssertFalse(FileManager.default.fileExists(atPath: selected.id))
+    @MainActor func testProtectedTargetsUseOneFinderBatchAndKeepOrder() throws {
+        let native = try file("Native.vst"), first = try file("First.vst"), second = try file("Second.vst")
+        let trash = root.appendingPathComponent("FixtureTrash")
+        try FileManager.default.createDirectory(at: trash, withIntermediateDirectories: false)
+        var finderCalls: [[URL]] = []
+        let result = Removal.execute([native, first, second, first], roots: [root], move: { url in
+            if url == first.url || url == second.url { throw CocoaError(.fileWriteNoPermission) }
+            try FileManager.default.moveItem(at: url, to: trash.appendingPathComponent(url.lastPathComponent))
+        }, protectedMove: { urls in
+            finderCalls.append(urls)
+            var moved: [URL] = []
+            for url in urls {
+                let destination = trash.appendingPathComponent(url.lastPathComponent)
+                try! FileManager.default.moveItem(at: url, to: destination)
+                moved.append(destination)
+            }
+            return .init(moved: moved, error: nil)
+        })
+        XCTAssertEqual(finderCalls, [[first.url, second.url]])
+        XCTAssertEqual(result.map(\.status), [.moved, .moved, .moved])
+        XCTAssertEqual(result.map { $0.target.url }, [native.url, first.url, second.url])
     }
 
-    @MainActor func testReplacedSymlinkSharedAndCancelled() throws {
+    @MainActor func testSkippedOrReplacedTargetIsExcludedBeforeFinderBatch() throws {
+        let stale = try file("Stale.vst"), mutate = try file("Mutate.vst"), protected = try file("Protected.vst")
+        var finderCalls: [[URL]] = []
+        let result = Removal.execute([stale, mutate, protected], roots: [root], move: { url in
+            if url == stale.url || url == protected.url { throw CocoaError(.fileWriteNoPermission) }
+            try FileManager.default.removeItem(at: stale.url)
+            _ = try self.file("Stale.vst")
+        }, protectedMove: { urls in
+            finderCalls.append(urls)
+            return .init(moved: [], error: nil)
+        })
+        XCTAssertEqual(finderCalls, [[protected.url]])
+        XCTAssertEqual(result.map(\.status), [.skipped, .moved, .failed])
+    }
+
+    @MainActor func testFinderCancellationReconcilesPartialSuccess() throws {
+        let first = try file("First.vst"), second = try file("Second.vst")
+        let trash = root.appendingPathComponent("FixtureTrash")
+        try FileManager.default.createDirectory(at: trash, withIntermediateDirectories: false)
+        var finderCalls = 0
+        let result = Removal.execute([first, second], roots: [root], move: { _ in
+            throw CocoaError(.fileWriteNoPermission)
+        }, protectedMove: { urls in
+            finderCalls += 1
+            let destination = trash.appendingPathComponent(urls[0].lastPathComponent)
+            try! FileManager.default.moveItem(at: urls[0], to: destination)
+            return .init(moved: [destination], error: NSError(domain: NSOSStatusErrorDomain, code: -128))
+        })
+        XCTAssertEqual(finderCalls, 1)
+        XCTAssertEqual(result.map(\.status), [.moved, .cancelled])
+    }
+
+    @MainActor func testReplacedSymlinkAndSharedTargetAreSkipped() throws {
         let original = try file("Old.vst")
         try FileManager.default.moveItem(at: original.url, to: root.appendingPathComponent("moved"))
         _ = try file("Old.vst")
@@ -39,14 +80,9 @@ final class SafetyTests: XCTestCase {
         try FileManager.default.createSymbolicLink(at: linked, withDestinationURL: original.url)
         let alias = TrashTarget(url: linked, format: .vst2, identity: FileIdentity.read(original.url), block: nil)
         let shared = TrashTarget(url: original.url, format: .vst2, identity: original.identity, block: "共有範囲不明")
-        let auth = try file("Protected.vst"), after = try file("Untouched.vst")
-        let result = Removal.execute([original, alias, shared, auth, after], roots: [root], move: { url in
-            XCTAssertEqual(url, auth.url)
-            throw CocoaError(.fileWriteNoPermission)
-        }, protectedMove: { _ in throw NSError(domain: NSOSStatusErrorDomain, code: -128) })
-        XCTAssertEqual(result.map(\.status), [.skipped, .skipped, .cancelled, .skipped])
+        let result = Removal.execute([original, alias, shared], roots: [root], move: { _ in XCTFail("Unexpected move") }, protectedMove: { _ in XCTFail("Unexpected Finder authorization"); return .init(moved: [], error: nil) })
+        XCTAssertEqual(result.map(\.status), [.skipped, .skipped])
         XCTAssertNotNil(Removal.issue(shared, roots: [root]))
-        XCTAssertNotNil(Removal.issue(auth, roots: [root.appendingPathComponent("elsewhere")]))
     }
 
     func testVersionComparisons() {

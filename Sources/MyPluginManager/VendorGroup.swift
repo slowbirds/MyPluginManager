@@ -38,7 +38,8 @@ struct VendorGroup: Identifiable {
                                updateCount: updates.count, selectedCount: chosen, managerReviewName: nil)
         }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
         guard !uaManagerRows.isEmpty else { return vendorGroups }
-        let chosen = selected.isEmpty ? 0 : selected.intersection(uaManagerRows.flatMap { $0.product.bundles.map(\.id) }).count
+        let allUARows = rows.filter { $0.product.entry?.managerName == "UA Connect" && $0.product.entry?.parser == nil && !$0.product.isManager }
+        let chosen = selected.isEmpty ? 0 : selected.intersection(allUARows.flatMap { $0.product.bundles.map(\.id) }).count
         let uaGroup = VendorGroup(id: "manager-review:ua-connect", name: "UA Connect", rows: uaManagerRows,
                                   updateCount: 0, selectedCount: chosen, managerReviewName: "UA Connect")
         return [uaGroup] + vendorGroups

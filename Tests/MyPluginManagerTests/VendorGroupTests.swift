@@ -79,7 +79,9 @@ final class VendorGroupTests: XCTestCase {
         XCTAssertEqual(groups.first?.reviewActionTitle, "UA Connectで2製品を確認")
         XCTAssertEqual(groups.first?.rows.map(\.product.name), ["Fairchild", "LA-2A"])
 
-        let searched = VendorGroup.make(rows: [fairchild, la2a], section: .review, format: nil, search: "LA-2A", selected: [])
+        let searched = VendorGroup.make(rows: [fairchild, la2a], section: .review, format: nil, search: "LA-2A",
+                                       selected: [fairchild.product.bundles[0].id])
+        XCTAssertEqual(searched.first?.selectedCount, 1)
         XCTAssertEqual(searched.first?.reviewActionTitle, "UA Connectで1製品を確認")
         XCTAssertEqual(searched.first?.rows.map(\.product.name), ["LA-2A"])
     }
@@ -116,12 +118,12 @@ final class VendorGroupTests: XCTestCase {
         return LibraryRow(product: product, states: base.states, release: nil)
     }
 
-    func testRemovalPreviewRetainsSelectionsHiddenByVendorFilterIncludingOrganize() {
+    func testRemovalPreviewRetainsSelectionsHiddenByFilters() {
         let acme = row("Alpha", vendor: "Acme", bundles: [(.au, .same)])
         let bravo = row("Bravo", vendor: "Bravo", bundles: [(.vst3, .same)])
         let selected = Set([acme.product.bundles[0].id, bravo.product.bundles[0].id])
 
-        let visible = VendorGroup.make(rows: [acme, bravo], section: .organize, format: .au,
+        let visible = VendorGroup.make(rows: [acme, bravo], section: .all, format: .au,
                                        search: "Acme", selected: selected)
         XCTAssertEqual(visible.map(\.name), ["Acme"])
         XCTAssertEqual(visible.first?.selectedCount, 1)
