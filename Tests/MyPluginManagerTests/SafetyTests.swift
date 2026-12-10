@@ -85,17 +85,14 @@ final class SafetyTests: XCTestCase {
         XCTAssertNotNil(Removal.issue(shared, roots: [root]))
     }
 
-    @MainActor func testVerifiedAAXCanMoveAndUnknownNewFormatsAreHeld() throws {
-        let aaxURL = try scopedBundle("FabFilter Pro-Q 3.aaxplugin", id: "com.fabfilter.Pro-Q.AAX.3",
-                                      components: [])
+    @MainActor func testAAXPhysicalBundlesCanMoveAndCLAPIsStillHeld() throws {
+        let aaxURL = try scopedBundle("Unknown Vendor Shell.aaxplugin", id: "org.example.shell", components: [])
         let aax = TrashTarget(url: aaxURL, format: .aax, identity: FileIdentity.read(aaxURL), block: nil)
-        let unknownAAX = try file("Unknown.aaxplugin", .aax)
         let unknownCLAP = try file("Unknown.clap", .clap)
-        let nestedURL = try scopedBundle("Container.aaxplugin/Nested.aaxplugin", id: "com.fabfilter.Pro-Q.AAX.3",
+        let nestedURL = try scopedBundle("Container.aaxplugin/Nested.aaxplugin", id: "org.example.nested",
                                          components: [])
         let nested = TrashTarget(url: nestedURL, format: .aax, identity: FileIdentity.read(nestedURL), block: nil)
         XCTAssertNil(Removal.issue(aax, roots: [root]))
-        XCTAssertNotNil(Removal.issue(unknownAAX, roots: [root]))
         XCTAssertNotNil(Removal.issue(unknownCLAP, roots: [root]))
         XCTAssertNotNil(Removal.issue(nested, roots: [root]))
 

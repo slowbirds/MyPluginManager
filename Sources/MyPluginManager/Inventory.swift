@@ -106,7 +106,6 @@ enum Inventory {
                         bundleID: bundleID,
                         format: format,
                         info: info,
-                        entry: entry,
                         members: members
                     ),
                     identity: FileIdentity.read(url),
@@ -234,54 +233,22 @@ enum Inventory {
         let info = bundleInfo(at: url)
         let bundleID = (info["CFBundleIdentifier"] as? String) ?? ""
         let stem = url.deletingPathExtension().lastPathComponent
-        let entry = Catalog.match(bundleID: bundleID, stem: stem, vendor: vendor(in: info, bundleID: bundleID))
         let members = declaredMembers(at: url, info: info, format: format)
-        return removalBlock(stem: stem, bundleID: bundleID, format: format, info: info, entry: entry, members: members)
+        return removalBlock(stem: stem, bundleID: bundleID, format: format, info: info, members: members)
     }
 
     private static func removalBlock(stem: String, bundleID: String, format: PluginFormat, info: [String: Any],
-                                     entry: CatalogEntry?, members: [String]) -> String? {
+                                     members: [String]) -> String? {
         guard !info.isEmpty else { return "Info.plistを読み取れないため、実体を確認できません。" }
-        if format == .aax || format == .clap,
-           !isVerifiedSingleProduct(stem: stem, bundleID: bundleID, format: format, info: info,
-                                    entry: entry) {
+        if format == .clap, !verifiedCLAPIDs.contains(bundleID) {
             return "バンドルに含まれる製品範囲を確認できないため、メーカーの管理ツールを利用してください。"
         }
         let identifier = (stem + " " + bundleID).lowercased()
-        if members.isEmpty && identifier.contains("shell") {
+        if format != .aax && members.isEmpty && identifier.contains("shell") {
             return "共有シェルが提供する全製品を確認できません。メーカーの管理ツールを利用してください。"
         }
         return nil
     }
-
-    private static func isVerifiedSingleProduct(stem: String, bundleID: String, format: PluginFormat,
-                                                info: [String: Any], entry: CatalogEntry?) -> Bool {
-        if format == .aax {
-            if bundleID == "com.u-he.Diva.aax" && entry?.id == "uhe:diva" { return true }
-            if fabFilterAAXIDs.contains(bundleID), normalized(stem) == normalized(info["CFBundleName"] as? String ?? "") {
-                return true
-            }
-            let executable = info["CFBundleExecutable"] as? String ?? ""
-            return entry?.vendor.caseInsensitiveCompare("Arturia") == .orderedSame
-                && normalized(bundleID) == normalized("com.arturia.aax." + stem)
-                && normalized(stem) == normalized(executable)
-        }
-        return format == .clap && verifiedCLAPIDs.contains(bundleID)
-    }
-
-    private static func normalized(_ value: String) -> String {
-        value.unicodeScalars.filter { CharacterSet.alphanumerics.contains($0) }
-            .map(String.init).joined().lowercased()
-    }
-
-    /// Locally identified FabFilter AAX bundles that package a single product and generation.
-    private static let fabFilterAAXIDs: Set<String> = [
-        "com.fabfilter.Micro.AAX.1", "com.fabfilter.One.AAX.3", "com.fabfilter.Pro-C.AAX.2",
-        "com.fabfilter.Pro-DS.AAX.1", "com.fabfilter.Pro-G.AAX.1", "com.fabfilter.Pro-L.AAX.2",
-        "com.fabfilter.Pro-MB.AAX.1", "com.fabfilter.Pro-Q.AAX.3", "com.fabfilter.Pro-Q.AAX.4",
-        "com.fabfilter.Pro-R.AAX.1", "com.fabfilter.Saturn.AAX.2", "com.fabfilter.Simplon.AAX.1",
-        "com.fabfilter.Timeless.AAX.3", "com.fabfilter.Twin.AAX.2", "com.fabfilter.Volcano.AAX.3"
-    ]
 
     private static let verifiedCLAPIDs: Set<String> = ["com.fabfilter.Pro-Q.Clap.3", "com.u-he.Diva.clap"]
 }

@@ -161,6 +161,13 @@ struct LibraryView: View {
             .filter { folds.isExpanded($0.id, in: mode, search: search) }
             .reduce(into: Set<String>()) { $0.formUnion($1.selectableIDs(format: format)) }
         HStack {
+            if mode == .all, format == .aax, search.isEmpty {
+                Button("AAXだけをすべて選択") {
+                    selected = groups.reduce(into: Set<String>()) { $0.formUnion($1.selectableIDs(format: .aax)) }
+                }
+                .disabled(groups.isEmpty)
+                .help("閉じているメーカーも含めて、選択をこのMacのAAXだけに切り替えます")
+            }
             Button("表示中をすべて選択") { selected.formUnion(selectable) }.disabled(selectable.isEmpty)
             Button("選択解除") { selected.removeAll() }.disabled(selected.isEmpty)
             Spacer()

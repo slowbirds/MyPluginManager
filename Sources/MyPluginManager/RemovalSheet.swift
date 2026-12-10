@@ -58,6 +58,10 @@ struct RemovalSheet: View {
                     return n > 0 ? "\(format.rawValue) \(n)件" : nil
                 }
                 Text("\(plan.groups.count) 製品 · " + counts.joined(separator: " / "))
+                if plan.targets.contains(where: { $0.format == .aax }) {
+                    Text("選択した .aaxplugin ファイルに含まれるすべてのAAXがPro Toolsから外れます。")
+                        .font(.callout)
+                }
                 Label("この形式を使うDAWプロジェクトは、次に開いたときプラグインを読み込めない場合があります。", systemImage: "exclamationmark.triangle")
                     .font(.callout)
                 Divider()

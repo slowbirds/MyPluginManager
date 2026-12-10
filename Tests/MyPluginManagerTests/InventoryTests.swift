@@ -28,10 +28,10 @@ final class InventoryTests: XCTestCase {
         XCTAssertTrue(products.allSatisfy { $0.bundles[0].removalBlock == nil })
     }
 
-    func testDiscoversVerifiedAAXAndCLAPAndHoldsUnknownScope() throws {
-        try makeBundle("FabFilter Pro-Q 3.aaxplugin", id: "com.fabfilter.Pro-Q.AAX.3", version: "3.21",
-                       audioComponents: [])
+    func testAAXBundlesAreRemovableAtPhysicalBundleGranularity() throws {
+        try makeBundle("FabFilter Pro-Q 3.aaxplugin", id: "com.fabfilter.Pro-Q.AAX.3", version: "3.21")
         try makeBundle("Repro-1.aaxplugin", id: "com.u-he.Repro-1.aax", version: "V1.0")
+        try makeBundle("Unknown Vendor Shell.aaxplugin", id: "org.example.shell", version: "1.0")
         try makeBundle("FabFilter Pro-Q 3.clap", id: "com.fabfilter.Pro-Q.Clap.3", version: "3.27",
                        audioComponents: [])
         try makeBundle("Example.clap", id: "org.example.effect.clap", version: "2.4.1")
@@ -40,10 +40,12 @@ final class InventoryTests: XCTestCase {
 
         let proQAAX = try XCTUnwrap(bundles.first { $0.bundleID == "com.fabfilter.Pro-Q.AAX.3" })
         let repro = try XCTUnwrap(bundles.first { $0.bundleID == "com.u-he.Repro-1.aax" })
+        let unknownShell = try XCTUnwrap(bundles.first { $0.bundleID == "org.example.shell" })
         let proQCLAP = try XCTUnwrap(bundles.first { $0.bundleID == "com.fabfilter.Pro-Q.Clap.3" })
         let unknownCLAP = try XCTUnwrap(bundles.first { $0.bundleID == "org.example.effect.clap" })
         XCTAssertNil(proQAAX.removalBlock)
-        XCTAssertNotNil(repro.removalBlock)
+        XCTAssertNil(repro.removalBlock)
+        XCTAssertNil(unknownShell.removalBlock)
         XCTAssertNil(proQCLAP.removalBlock)
         XCTAssertNotNil(unknownCLAP.removalBlock)
     }
