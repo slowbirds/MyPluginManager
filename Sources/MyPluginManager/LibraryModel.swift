@@ -151,7 +151,16 @@ final class LibraryModel: ObservableObject {
                     }
                     continue
                 }
-                let latest = p.entry.flatMap { entry in r.flatMap { Catalog.version(for: entry, format: b.format.rawValue, release: $0) } }
+                guard let entry = p.entry else {
+                    states[b.id] = .init(state: .review, latest: nil, note: "カタログ未登録の製品です。")
+                    continue
+                }
+                if !entry.supportsReleaseComparison(format: b.format.rawValue) {
+                    states[b.id] = .init(state: .review, latest: nil,
+                                         note: "\(b.format.rawValue)の版番号とメーカーの公式版との対応が未確認です。")
+                    continue
+                }
+                let latest = r.flatMap { Catalog.version(for: entry, format: b.format.rawValue, release: $0) }
                 states[b.id] = Comparison.compare(local: b.version, latest: latest,
                     arturiaAU: p.vendor.caseInsensitiveCompare("Arturia") == .orderedSame && b.format == .au)
             }

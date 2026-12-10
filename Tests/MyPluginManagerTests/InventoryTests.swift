@@ -28,6 +28,40 @@ final class InventoryTests: XCTestCase {
         XCTAssertTrue(products.allSatisfy { $0.bundles[0].removalBlock == nil })
     }
 
+    func testDiscoversVerifiedAAXAndCLAPAndHoldsUnknownScope() throws {
+        try makeBundle("FabFilter Pro-Q 3.aaxplugin", id: "com.fabfilter.Pro-Q.AAX.3", version: "3.21",
+                       audioComponents: [])
+        try makeBundle("Repro-1.aaxplugin", id: "com.u-he.Repro-1.aax", version: "V1.0")
+        try makeBundle("FabFilter Pro-Q 3.clap", id: "com.fabfilter.Pro-Q.Clap.3", version: "3.27",
+                       audioComponents: [])
+        try makeBundle("Example.clap", id: "org.example.effect.clap", version: "2.4.1")
+
+        let bundles = Inventory.scan(roots: [temporaryRoot]).flatMap(\.bundles)
+
+        let proQAAX = try XCTUnwrap(bundles.first { $0.bundleID == "com.fabfilter.Pro-Q.AAX.3" })
+        let repro = try XCTUnwrap(bundles.first { $0.bundleID == "com.u-he.Repro-1.aax" })
+        let proQCLAP = try XCTUnwrap(bundles.first { $0.bundleID == "com.fabfilter.Pro-Q.Clap.3" })
+        let unknownCLAP = try XCTUnwrap(bundles.first { $0.bundleID == "org.example.effect.clap" })
+        XCTAssertNil(proQAAX.removalBlock)
+        XCTAssertNotNil(repro.removalBlock)
+        XCTAssertNil(proQCLAP.removalBlock)
+        XCTAssertNotNil(unknownCLAP.removalBlock)
+    }
+
+    func testStandardRootsIncludeSystemAAXAndSystemAndUserCLAP() {
+        let systemLibrary = URL(fileURLWithPath: "/Library")
+        let userLibrary = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library")
+
+        let avid = systemLibrary.appendingPathComponent("Application Support/Avid/Audio/Plug-Ins")
+        let clap = systemLibrary.appendingPathComponent("Audio/Plug-Ins/CLAP")
+        XCTAssertTrue(Inventory.roots.contains(avid))
+        XCTAssertTrue(Inventory.accepts(.aax, in: avid))
+        XCTAssertFalse(Inventory.accepts(.aax, in: clap))
+        XCTAssertFalse(Inventory.accepts(.clap, in: avid))
+        XCTAssertTrue(Inventory.roots.contains(systemLibrary.appendingPathComponent("Audio/Plug-Ins/CLAP")))
+        XCTAssertTrue(Inventory.roots.contains(userLibrary.appendingPathComponent("Audio/Plug-Ins/CLAP")))
+    }
+
     func testDuplicateRootAndSymlinkDoNotCreateExtraBundles() throws {
         let bundle = try makeBundle("Safe.vst3", id: "org.example.safe", version: "1.0")
         let linked = temporaryRoot.appendingPathComponent("Linked.vst3")
@@ -81,6 +115,7 @@ final class InventoryTests: XCTestCase {
         try FileManager.default.createDirectory(at: contents, withIntermediateDirectories: true)
         var info: [String: Any] = [
             "CFBundleIdentifier": id,
+            "CFBundleName": bundle.deletingPathExtension().lastPathComponent,
             "CFBundleShortVersionString": version
         ]
         if !audioComponents.isEmpty {

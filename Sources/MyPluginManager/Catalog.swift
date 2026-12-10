@@ -11,6 +11,14 @@ struct CatalogEntry: Identifiable, Codable, Hashable {
     let stemAliases: [String]
     let parser: String?
     let vst2Maximum: String?
+    /// Formats whose version is confirmed to be comparable with this entry's official release.
+    /// AAX and CLAP are opt-in because their bundle version fields are not universally product versions.
+    let confirmedComparableFormats: [String]?
+
+    func supportsReleaseComparison(format: String) -> Bool {
+        guard format == "AAX" || format == "CLAP" else { return true }
+        return confirmedComparableFormats?.contains(format) == true
+    }
 }
 
 struct ReleaseInfo: Codable, Hashable {
@@ -121,6 +129,7 @@ enum Catalog {
 
     static func version(for entry: CatalogEntry, format: String, release: ReleaseInfo) -> String? {
         guard let v = release.version, entry.parser != nil else { return nil }
+        guard entry.supportsReleaseComparison(format: format) else { return nil }
         if entry.parser == "arturia" && (format == "AU" || format == "App") {
             return v.split(separator: ".").prefix(3).joined(separator: ".")
         }

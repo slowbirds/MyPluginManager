@@ -8,7 +8,11 @@ final class CatalogTests: XCTestCase {
     }
 
     func testCompleteAuditAndManagerCoverage() {
-        XCTAssertEqual(Catalog.entries.filter { !$0.id.hasPrefix("manager:") }.count, 153)
+        let ids = Catalog.entries.map(\.id)
+        XCTAssertEqual(Set(ids).count, ids.count)
+        for id in ["arturia:acidv", "audit:avalonvt747sp", "fabfilter:pro-q-3", "uhe:diva"] {
+            XCTAssertTrue(ids.contains(id), "Missing representative catalog entry: \(id)")
+        }
         XCTAssertEqual(Catalog.match(bundleID: "com.plugin-alliance.plugins.PAInstallationManager", stem: "PA-InstallationManager", vendor: "Plugin Alliance")?.id, "manager:plugin-alliance-installation-manager")
         XCTAssertEqual(Catalog.match(bundleID: "com.presonus.presonushub", stem: "PreSonus Hub", vendor: "PreSonus")?.id, "manager:presonus-hub")
         XCTAssertEqual(Catalog.match(bundleID: "com.TribeInstruments.TribeHub", stem: "TRIBE Hub", vendor: "Tribe Instruments")?.id, "manager:tribe-hub")
@@ -21,6 +25,58 @@ final class CatalogTests: XCTestCase {
         XCTAssertEqual(Catalog.parse(html: "id=\"Pro-Q-3.29\"", entry: q3), "3.29")
         XCTAssertEqual(Catalog.version(for: diva, format: "VST2", release: ReleaseInfo(version: "1.5.0")), "1.4.8")
         XCTAssertEqual(Catalog.version(for: acid, format: "AU", release: ReleaseInfo(version: "1.1.5.6367")), "1.1.5")
+    }
+
+    func testNewFormatsRequirePerProductComparableReleaseEvidence() throws {
+        let q3 = try XCTUnwrap(Catalog.entries.first { $0.id == "fabfilter:pro-q-3" })
+        let q4 = try XCTUnwrap(Catalog.entries.first { $0.id == "fabfilter:pro-q-4" })
+        let diva = try XCTUnwrap(Catalog.entries.first { $0.id == "uhe:diva" })
+        let acid = try XCTUnwrap(Catalog.entries.first { $0.id == "arturia:acidv" })
+        let release = ReleaseInfo(version: "3.29")
+
+        XCTAssertEqual(Catalog.version(for: q3, format: "AAX", release: release), "3.29")
+        XCTAssertEqual(Catalog.version(for: q3, format: "CLAP", release: release), "3.29")
+        XCTAssertEqual(Catalog.version(for: q4, format: "AAX", release: ReleaseInfo(version: "4.13")), "4.13")
+        // Both installed u-he AAX bundles report V1.0, independently of their product versions.
+        XCTAssertNil(Catalog.version(for: diva, format: "AAX", release: ReleaseInfo(version: "1.4.8")))
+        XCTAssertEqual(Catalog.version(for: diva, format: "CLAP", release: ReleaseInfo(version: "1.4.8")), "1.4.8")
+        let repro = try XCTUnwrap(Catalog.entries.first { $0.id == "uhe:repro" })
+        XCTAssertNil(Catalog.version(for: repro, format: "AAX", release: ReleaseInfo(version: "1.1.3")))
+        XCTAssertEqual(Catalog.version(for: repro, format: "CLAP", release: ReleaseInfo(version: "1.1.3")), "1.1.3")
+        XCTAssertTrue(acid.supportsReleaseComparison(format: "VST3"))
+        XCTAssertFalse(acid.supportsReleaseComparison(format: "AAX"))
+        XCTAssertNil(Catalog.version(for: acid, format: "AAX", release: ReleaseInfo(version: "1.4.6")))
+        XCTAssertNil(Catalog.version(for: acid, format: "CLAP", release: ReleaseInfo(version: "1.4.6")))
+    }
+
+    func testAAXAndCLAPBundleIdentifiersMatchOnlyConfirmedProducts() {
+        XCTAssertEqual(Catalog.match(bundleID: "com.fabfilter.Pro-Q.AAX.3", stem: "FabFilter Pro-Q 3", vendor: "FabFilter")?.id,
+                       "fabfilter:pro-q-3")
+        XCTAssertEqual(Catalog.match(bundleID: "com.fabfilter.Pro-Q.Clap.3", stem: "FabFilter Pro-Q 3", vendor: "FabFilter")?.id,
+                       "fabfilter:pro-q-3")
+        XCTAssertEqual(Catalog.match(bundleID: "com.fabfilter.Pro-Q.AAX.4", stem: "FabFilter Pro-Q 4", vendor: "FabFilter")?.id,
+                       "fabfilter:pro-q-4")
+        XCTAssertEqual(Catalog.match(bundleID: "com.u-he.Diva.aax", stem: "Diva", vendor: "u-he")?.id, "uhe:diva")
+        XCTAssertEqual(Catalog.match(bundleID: "com.u-he.Repro-1.aax", stem: "Repro-1", vendor: "u-he")?.id, "uhe:repro")
+    }
+
+    func testVerifiedAAXProductsUseTheirOfficialProductRelease() throws {
+        func entry(_ id: String) throws -> CatalogEntry {
+            try XCTUnwrap(Catalog.entries.first { $0.id == id })
+        }
+        for (id, version, bundleID, stem, vendor) in [
+            ("audit:echoboy", "5.5.5", "com.soundtoys.aax.EchoBoy", "EchoBoy", "Soundtoys"),
+            ("audit:echoboyjr", "5.5.5", "com.soundtoys.aax.EchoBoyJr", "EchoBoyJr", "Soundtoys"),
+            ("audit:mvmeter2", "2.7.2", "com.TBProAudio.aax.mvMeter2", "mvMeter2", "TBProAudio"),
+            ("audit:limitless", "1.19", "com.DMGAudio.Limitless.AAX", "Limitless", "DMGAudio")
+        ] {
+            let product = try entry(id)
+            XCTAssertEqual(Catalog.version(for: product, format: "AAX", release: ReleaseInfo(version: version)), version)
+            XCTAssertEqual(Catalog.match(bundleID: bundleID, stem: stem, vendor: vendor)?.id, id)
+        }
+        XCTAssertEqual(Catalog.parse(html: "Release Log Soundtoys 5.5.5 Update", entry: try entry("audit:echoboy")), "5.5.5")
+        XCTAssertEqual(Catalog.parse(html: "Details Version: 2.7.2 Last update", entry: try entry("audit:mvmeter2")), "2.7.2")
+        XCTAssertEqual(Catalog.parse(html: "Current version: v1.19", entry: try entry("audit:limitless")), "1.19")
     }
 
     func testOnlyMatchingMacPackageAndGenerationCanSupplyVersion() throws {

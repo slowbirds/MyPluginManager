@@ -1627,13 +1627,17 @@
     "bundleIDAliases": [
       "com.soundtoys.audiounit.EchoBoy",
       "com.soundtoys.vst.EchoBoy",
-      "com.soundtoys.vst3.EchoBoy"
+      "com.soundtoys.vst3.EchoBoy",
+      "com.soundtoys.aax.EchoBoy"
     ],
     "stemAliases": [
       "EchoBoy"
     ],
     "parser": "audit",
-    "vst2Maximum": null
+    "vst2Maximum": null,
+    "confirmedComparableFormats": [
+      "AAX"
+    ]
   },
   {
     "id": "audit:echoboyjr",
@@ -1645,13 +1649,17 @@
     "bundleIDAliases": [
       "com.soundtoys.audiounit.EchoBoyJr",
       "com.soundtoys.vst.EchoBoyJr",
-      "com.soundtoys.vst3.EchoBoyJr"
+      "com.soundtoys.vst3.EchoBoyJr",
+      "com.soundtoys.aax.EchoBoyJr"
     ],
     "stemAliases": [
       "EchoBoyJr"
     ],
     "parser": "audit",
-    "vst2Maximum": null
+    "vst2Maximum": null,
+    "confirmedComparableFormats": [
+      "AAX"
+    ]
   },
   {
     "id": "audit:edgeduomicemulations",
@@ -1731,13 +1739,17 @@
     "bundleIDAliases": [
       "com.DMGAudio.Limitless.AU",
       "com.DMGAudio.Limitless.VST",
-      "com.DMGAudio.Limitless.VST3"
+      "com.DMGAudio.Limitless.VST3",
+      "com.DMGAudio.Limitless.AAX"
     ],
     "stemAliases": [
       "Limitless"
     ],
     "parser": "audit",
-    "vst2Maximum": null
+    "vst2Maximum": null,
+    "confirmedComparableFormats": [
+      "AAX"
+    ]
   },
   {
     "id": "audit:mariana",
@@ -1829,13 +1841,17 @@
     "bundleIDAliases": [
       "com.TBProAudio.audiounit.mvMeter2",
       "com.TBProAudio.vst.mvMeter2",
-      "com.TBProAudio.vst3.mvMeter2"
+      "com.TBProAudio.vst3.mvMeter2",
+      "com.TBProAudio.aax.mvMeter2"
     ],
     "stemAliases": [
       "mvMeter2"
     ],
     "parser": "audit",
-    "vst2Maximum": null
+    "vst2Maximum": null,
+    "confirmedComparableFormats": [
+      "AAX"
+    ]
   },
   {
     "id": "audit:oxfordinflator",
@@ -2629,14 +2645,20 @@
       "com.fabfilter.Pro-Q-3",
       "com.fabfilter.Pro-Q.AU.3",
       "com.fabfilter.Pro-Q.Vst.3",
-      "com.fabfilter.Pro-Q.Vst3.3"
+      "com.fabfilter.Pro-Q.Vst3.3",
+      "com.fabfilter.Pro-Q.AAX.3",
+      "com.fabfilter.Pro-Q.Clap.3"
     ],
     "stemAliases": [
       "FabFilter Pro-Q 3",
       "Pro-Q 3"
     ],
     "parser": "fabfilter-proq3",
-    "vst2Maximum": null
+    "vst2Maximum": null,
+    "confirmedComparableFormats": [
+      "AAX",
+      "CLAP"
+    ]
   },
   {
     "id": "fabfilter:pro-q-4",
@@ -2648,14 +2670,18 @@
     "bundleIDAliases": [
       "com.fabfilter.Pro-Q-4",
       "com.fabfilter.Pro-Q.Vst.4",
-      "com.fabfilter.Pro-Q.Vst3.4"
+      "com.fabfilter.Pro-Q.Vst3.4",
+      "com.fabfilter.Pro-Q.AAX.4"
     ],
     "stemAliases": [
       "FabFilter Pro-Q 4",
       "Pro-Q 4"
     ],
     "parser": "fabfilter-proq4",
-    "vst2Maximum": null
+    "vst2Maximum": null,
+    "confirmedComparableFormats": [
+      "AAX"
+    ]
   },
   {
     "id": "manager:antelope-launcher",
@@ -2944,13 +2970,18 @@
       "com.u-he.Diva",
       "com.u-he.Diva.au",
       "com.u-he.Diva.vst",
-      "com.u-he.Diva.vst3"
+      "com.u-he.Diva.vst3",
+      "com.u-he.Diva.aax",
+      "com.u-he.Diva.clap"
     ],
     "stemAliases": [
       "Diva"
     ],
     "parser": "uhe",
-    "vst2Maximum": "1.4.8"
+    "vst2Maximum": "1.4.8",
+    "confirmedComparableFormats": [
+      "CLAP"
+    ]
   },
   {
     "id": "uhe:repro",
@@ -2965,6 +2996,8 @@
       "com.u-he.Repro-1.au",
       "com.u-he.Repro-1.vst",
       "com.u-he.Repro-1.vst3",
+      "com.u-he.Repro-1.aax",
+      "com.u-he.Repro-1.clap",
       "com.u-he.Repro-5",
       "com.u-he.Repro-5.vst"
     ],
@@ -2974,6 +3007,9 @@
       "Repro-5"
     ],
     "parser": "uhe",
-    "vst2Maximum": "1.1.3"
+    "vst2Maximum": "1.1.3",
+    "confirmedComparableFormats": [
+      "CLAP"
+    ]
   }
 ]

@@ -52,14 +52,17 @@ enum Removal {
     static func issue(_ target: TrashTarget, roots: [URL]) -> String? {
         if let block = target.block { return block }
         let path = target.url.standardizedFileURL
-        let suffixes: [PluginFormat: String] = [.au: "component", .vst2: "vst", .vst3: "vst3"]
+        let suffixes: [PluginFormat: String] = [
+            .au: "component", .vst2: "vst", .vst3: "vst3", .clap: "clap", .aax: "aaxplugin"
+        ]
         guard let suffix = suffixes[target.format], path.pathExtension.lowercased() == suffix,
               path.path == target.url.path, path.resolvingSymlinksInPath().path == path.path,
-              let root = roots.first(where: { path.path.hasPrefix($0.standardizedFileURL.path + "/") })
+              let root = roots.first(where: { path.path.hasPrefix($0.standardizedFileURL.path + "/") }),
+              Inventory.accepts(target.format, in: root)
         else { return "標準フォルダ内の実体として確認できません。" }
         var parent = path.deletingLastPathComponent()
         while parent.path != root.standardizedFileURL.path {
-            if ["app", "component", "vst", "vst3", "bundle", "framework", "appex"].contains(parent.pathExtension.lowercased()) {
+            if ["app", "component", "vst", "vst3", "aaxplugin", "clap", "bundle", "framework", "appex"].contains(parent.pathExtension.lowercased()) {
                 return "別のバンドルに含まれています。"
             }
             parent.deleteLastPathComponent()
@@ -67,6 +70,8 @@ enum Removal {
         guard let expected = target.identity, FileIdentity.read(path) == expected else {
             return "スキャン後に実体が変更されたか、読み取れません。"
         }
+        if (target.format == .aax || target.format == .clap),
+           let block = Inventory.removalBlock(at: path, format: target.format) { return block }
         return nil
     }
 

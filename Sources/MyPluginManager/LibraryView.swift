@@ -1,7 +1,7 @@
 import Combine
 import SwiftUI
 
-private let pluginFormats: [PluginFormat] = [.au, .vst2, .vst3]
+private let pluginFormats = PluginFormat.allCases.filter { $0 != .app }
 
 struct LibraryView: View {
     @ObservedObject var model: LibraryModel
@@ -23,9 +23,10 @@ struct LibraryView: View {
     private var canDelete: Bool { mode != .managers }
     private var shownFormats: [PluginFormat] {
         if mode == .managers { return [.app] }
-        if deleting, let format { return [format] }
+        if let format { return [format] }
         return pluginFormats
     }
+    private var formatColumnWidth: CGFloat { shownFormats.count > 1 ? 76 : 96 }
     private var visible: [LibraryRow] {
         model.rows.filter { row in
             row.appears(in: mode, format: format) &&
@@ -184,7 +185,7 @@ struct LibraryView: View {
     private var header: some View {
         HStack(spacing: 8) {
             Text("製品 / メーカー").frame(maxWidth: .infinity, alignment: .leading)
-            ForEach(shownFormats, id: \.self) { f in Text(f == .app ? "アプリの版" : f.rawValue).frame(width: 96, alignment: .leading) }
+            ForEach(shownFormats, id: \.self) { f in Text(f == .app ? "アプリの版" : f.rawValue).frame(width: formatColumnWidth, alignment: .leading) }
             Text(deleting ? "選択" : "更新先").frame(width: 134, alignment: .leading)
         }.font(.caption.weight(.semibold)).foregroundStyle(.secondary)
             .padding(.horizontal, 18).padding(.vertical, 7).background(.quaternary.opacity(0.35))
@@ -211,7 +212,7 @@ struct LibraryView: View {
                     }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
                 }.buttonStyle(.plain)
                 ForEach(shownFormats, id: \.self) { f in
-                    formatCell(row, f).frame(width: 96, alignment: .leading)
+                    formatCell(row, f).frame(width: formatColumnWidth, alignment: .leading)
                 }
                 Group {
                     if deleting {

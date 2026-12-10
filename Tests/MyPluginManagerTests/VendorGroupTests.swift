@@ -52,6 +52,20 @@ final class VendorGroupTests: XCTestCase {
         XCTAssertEqual(group.selectableIDs(format: nil), Set(product.product.bundles.map(\.id)))
     }
 
+    func testAAXAndCLAPSelectionsLeaveOtherInstalledFormatsInPlace() throws {
+        let product = row("Instrument", vendor: "Acme", bundles: [(.au, .same), (.aax, .review), (.clap, .update)])
+        XCTAssertEqual(product.updateFormats, [.clap])
+        XCTAssertTrue(product.appears(in: .review, format: .aax))
+        XCTAssertFalse(product.appears(in: .updates, format: .aax))
+        for format in [PluginFormat.aax, .clap] {
+            let group = try XCTUnwrap(VendorGroup.make(rows: [product], section: .all, format: format,
+                                                       search: "", selected: []).first)
+            let preview = RemovalPreview(rows: [product], selected: group.selectableIDs(format: format))
+            XCTAssertEqual(preview.targets.map(\.format), [format])
+            XCTAssertEqual(preview.groups.first?.remaining.map(\.format), [.au, .aax, .clap].filter { $0 != format })
+        }
+    }
+
     func testVendorFoldsPersistPerScreenButExpandTemporarilyWhileSearching() throws {
         var folds = VendorFolds()
         let vendor = "acme"
@@ -112,7 +126,7 @@ final class VendorGroupTests: XCTestCase {
         let base = row(name, vendor: "Universal Audio", bundles: [(format, .review)])
         let entry = CatalogEntry(id: name, name: name, vendor: "Universal Audio", sourceURL: nil,
                                  actionURL: nil, managerName: "UA Connect", bundleIDAliases: [],
-                                 stemAliases: [], parser: nil, vst2Maximum: nil)
+                                 stemAliases: [], parser: nil, vst2Maximum: nil, confirmedComparableFormats: nil)
         let product = Product(id: name, name: name, vendor: "Universal Audio", entry: entry,
                               bundles: base.product.bundles, isManager: false)
         return LibraryRow(product: product, states: base.states, release: nil)

@@ -85,6 +85,40 @@ final class SafetyTests: XCTestCase {
         XCTAssertNotNil(Removal.issue(shared, roots: [root]))
     }
 
+    @MainActor func testVerifiedAAXCanMoveAndUnknownNewFormatsAreHeld() throws {
+        let aaxURL = try scopedBundle("FabFilter Pro-Q 3.aaxplugin", id: "com.fabfilter.Pro-Q.AAX.3",
+                                      components: [])
+        let aax = TrashTarget(url: aaxURL, format: .aax, identity: FileIdentity.read(aaxURL), block: nil)
+        let unknownAAX = try file("Unknown.aaxplugin", .aax)
+        let unknownCLAP = try file("Unknown.clap", .clap)
+        let nestedURL = try scopedBundle("Container.aaxplugin/Nested.aaxplugin", id: "com.fabfilter.Pro-Q.AAX.3",
+                                         components: [])
+        let nested = TrashTarget(url: nestedURL, format: .aax, identity: FileIdentity.read(nestedURL), block: nil)
+        XCTAssertNil(Removal.issue(aax, roots: [root]))
+        XCTAssertNotNil(Removal.issue(unknownAAX, roots: [root]))
+        XCTAssertNotNil(Removal.issue(unknownCLAP, roots: [root]))
+        XCTAssertNotNil(Removal.issue(nested, roots: [root]))
+
+        let trash = root.appendingPathComponent("FixtureTrash")
+        try FileManager.default.createDirectory(at: trash, withIntermediateDirectories: false)
+        let result = Removal.execute([aax], roots: [root], move: { url in
+            try FileManager.default.moveItem(at: url, to: trash.appendingPathComponent(url.lastPathComponent))
+        })
+        XCTAssertEqual(result.map(\.status), [.moved])
+    }
+
+    private func scopedBundle(_ name: String, id: String, components: [String]) throws -> URL {
+        let bundle = root.appendingPathComponent(name)
+        let contents = bundle.appendingPathComponent("Contents")
+        try FileManager.default.createDirectory(at: contents, withIntermediateDirectories: true)
+        var info: [String: Any] = ["CFBundleIdentifier": id, "CFBundleName": bundle.deletingPathExtension().lastPathComponent,
+                                   "CFBundleShortVersionString": "1.0"]
+        if !components.isEmpty { info["AudioComponents"] = components.map { ["name": $0] } }
+        let data = try PropertyListSerialization.data(fromPropertyList: info, format: .xml, options: 0)
+        try data.write(to: contents.appendingPathComponent("Info.plist"))
+        return bundle
+    }
+
     func testVersionComparisons() {
         XCTAssertEqual(Comparison.compare(local: "1.4.7", latest: "1.4.8").state, .update)
         XCTAssertEqual(Comparison.compare(local: "1.10", latest: "1.9").state, .review)
