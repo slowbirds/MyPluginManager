@@ -1,0 +1,2979 @@
+[
+  {
+    "id": "arturia:acidv",
+    "name": "Acid V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Acid-V.vst",
+      "com.Arturia.Acid-V.vst3",
+      "com.arturia.component.Acid-V"
+    ],
+    "stemAliases": [
+      "Acid V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:analoglabv",
+    "name": "Analog Lab V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Analog-Lab-V.vst",
+      "com.Arturia.Analog-Lab-V.vst3",
+      "com.arturia.component.Analog-Lab-V"
+    ],
+    "stemAliases": [
+      "Analog Lab V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:arp2600v3",
+    "name": "ARP 2600 V3",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.ARP-2600-V3.vst",
+      "com.Arturia.ARP-2600-V3.vst3",
+      "com.arturia.component.ARP-2600-V3"
+    ],
+    "stemAliases": [
+      "ARP 2600 V3"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:augmentedbrass",
+    "name": "Augmented BRASS",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Augmented-BRASS.vst",
+      "com.Arturia.Augmented-BRASS.vst3",
+      "com.arturia.component.Augmented-BRASS"
+    ],
+    "stemAliases": [
+      "Augmented BRASS"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:augmentedgrandpiano",
+    "name": "Augmented GRAND PIANO",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Augmented-GRAND-PIANO.vst",
+      "com.Arturia.Augmented-GRAND-PIANO.vst3",
+      "com.arturia.component.Augmented-GRAND-PIANO"
+    ],
+    "stemAliases": [
+      "Augmented GRAND PIANO"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:augmentedstrings",
+    "name": "Augmented STRINGS",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Augmented-STRINGS.vst",
+      "com.Arturia.Augmented-STRINGS.vst3",
+      "com.arturia.component.Augmented-STRINGS"
+    ],
+    "stemAliases": [
+      "Augmented STRINGS"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:augmentedvoices",
+    "name": "Augmented VOICES",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Augmented-VOICES.vst",
+      "com.Arturia.Augmented-VOICES.vst3",
+      "com.arturia.component.Augmented-VOICES"
+    ],
+    "stemAliases": [
+      "Augmented VOICES"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:augmentedwoodwinds",
+    "name": "Augmented WOODWINDS",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Augmented-WOODWINDS.vst",
+      "com.Arturia.Augmented-WOODWINDS.vst3",
+      "com.arturia.component.Augmented-WOODWINDS"
+    ],
+    "stemAliases": [
+      "Augmented WOODWINDS"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:b3v2",
+    "name": "B-3 V2",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.B-3-V2.vst",
+      "com.Arturia.B-3-V2.vst3",
+      "com.arturia.component.B-3-V2"
+    ],
+    "stemAliases": [
+      "B-3 V2"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:buchlaeaselv",
+    "name": "Buchla Easel V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Buchla-Easel-V.vst",
+      "com.Arturia.Buchla-Easel-V.vst3",
+      "com.arturia.component.Buchla-Easel-V"
+    ],
+    "stemAliases": [
+      "Buchla Easel V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:busexciter104",
+    "name": "Bus EXCITER-104",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Bus-EXCITER-104.vst",
+      "com.Arturia.Bus-EXCITER-104.vst3",
+      "com.arturia.component.Bus-EXCITER-104"
+    ],
+    "stemAliases": [
+      "Bus EXCITER-104"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:busforce",
+    "name": "Bus FORCE",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Bus-FORCE.vst",
+      "com.Arturia.Bus-FORCE.vst3",
+      "com.arturia.component.Bus-FORCE"
+    ],
+    "stemAliases": [
+      "Bus FORCE"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:buspeak",
+    "name": "Bus PEAK",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Bus-PEAK.vst",
+      "com.Arturia.Bus-PEAK.vst3",
+      "com.arturia.component.Bus-PEAK"
+    ],
+    "stemAliases": [
+      "Bus PEAK"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:chorusdimensiond",
+    "name": "Chorus DIMENSION-D",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Chorus-DIMENSION-D.vst",
+      "com.Arturia.Chorus-DIMENSION-D.vst3",
+      "com.arturia.component.Chorus-DIMENSION-D"
+    ],
+    "stemAliases": [
+      "Chorus DIMENSION-D"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:chorusjun6",
+    "name": "Chorus JUN-6",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Chorus-JUN-6.vst",
+      "com.Arturia.Chorus-JUN-6.vst3",
+      "com.arturia.component.Chorus-JUN-6"
+    ],
+    "stemAliases": [
+      "Chorus JUN-6"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:clavinetv",
+    "name": "Clavinet V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Clavinet-V.vst",
+      "com.Arturia.Clavinet-V.vst3",
+      "com.arturia.component.Clavinet-V"
+    ],
+    "stemAliases": [
+      "Clavinet V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:cmiv",
+    "name": "CMI V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.CMI-V.vst",
+      "com.Arturia.CMI-V.vst3",
+      "com.arturia.component.CMI-V"
+    ],
+    "stemAliases": [
+      "CMI V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:compdiode609",
+    "name": "Comp DIODE-609",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Comp-DIODE-609.vst",
+      "com.Arturia.Comp-DIODE-609.vst3",
+      "com.arturia.component.Comp-DIODE-609"
+    ],
+    "stemAliases": [
+      "Comp DIODE-609"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:compfet76",
+    "name": "Comp FET-76",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Comp-FET-76.vst",
+      "com.Arturia.Comp-FET-76.vst3",
+      "com.arturia.component.Comp-FET-76"
+    ],
+    "stemAliases": [
+      "Comp FET-76"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:comptubesta",
+    "name": "Comp TUBE-STA",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Comp-TUBE-STA.vst",
+      "com.Arturia.Comp-TUBE-STA.vst3",
+      "com.arturia.component.Comp-TUBE-STA"
+    ],
+    "stemAliases": [
+      "Comp TUBE-STA"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:compvca65",
+    "name": "Comp VCA-65",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Comp-VCA-65.vst",
+      "com.Arturia.Comp-VCA-65.vst3",
+      "com.arturia.component.Comp-VCA-65"
+    ],
+    "stemAliases": [
+      "Comp VCA-65"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:cp70v",
+    "name": "CP-70 V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.CP-70-V.vst",
+      "com.Arturia.CP-70-V.vst3",
+      "com.arturia.component.CP-70-V"
+    ],
+    "stemAliases": [
+      "CP-70 V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:cs80v4",
+    "name": "CS-80 V4",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.CS-80-V4.vst",
+      "com.Arturia.CS-80-V4.vst3",
+      "com.arturia.component.CS-80-V4"
+    ],
+    "stemAliases": [
+      "CS-80 V4"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:czv",
+    "name": "CZ V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.CZ-V.vst",
+      "com.Arturia.CZ-V.vst3",
+      "com.arturia.component.CZ-V"
+    ],
+    "stemAliases": [
+      "CZ V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:delaybrigade",
+    "name": "Delay BRIGADE",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Delay-BRIGADE.vst",
+      "com.Arturia.Delay-BRIGADE.vst3",
+      "com.arturia.component.Delay-BRIGADE"
+    ],
+    "stemAliases": [
+      "Delay BRIGADE"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:delayeternity",
+    "name": "Delay ETERNITY",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Delay-ETERNITY.vst",
+      "com.Arturia.Delay-ETERNITY.vst3",
+      "com.arturia.component.Delay-ETERNITY"
+    ],
+    "stemAliases": [
+      "Delay ETERNITY"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:delaytape201",
+    "name": "Delay TAPE-201",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Delay-TAPE-201.vst",
+      "com.Arturia.Delay-TAPE-201.vst3",
+      "com.arturia.component.Delay-TAPE-201"
+    ],
+    "stemAliases": [
+      "Delay TAPE-201"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:distcoldfire",
+    "name": "Dist COLDFIRE",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Dist-COLDFIRE.vst",
+      "com.Arturia.Dist-COLDFIRE.vst3",
+      "com.arturia.component.Dist-COLDFIRE"
+    ],
+    "stemAliases": [
+      "Dist COLDFIRE"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:distopamp21",
+    "name": "Dist OPAMP-21",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Dist-OPAMP-21.vst",
+      "com.Arturia.Dist-OPAMP-21.vst3",
+      "com.arturia.component.Dist-OPAMP-21"
+    ],
+    "stemAliases": [
+      "Dist OPAMP-21"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:disttubeculture",
+    "name": "Dist TUBE-CULTURE",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Dist-TUBE-CULTURE.vst",
+      "com.Arturia.Dist-TUBE-CULTURE.vst3",
+      "com.arturia.component.Dist-TUBE-CULTURE"
+    ],
+    "stemAliases": [
+      "Dist TUBE-CULTURE"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:dx7v",
+    "name": "DX7 V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.DX7-V.vst",
+      "com.Arturia.DX7-V.vst3",
+      "com.arturia.component.DX7-V"
+    ],
+    "stemAliases": [
+      "DX7 V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:efxfragments",
+    "name": "Efx FRAGMENTS",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Efx-FRAGMENTS.vst",
+      "com.Arturia.Efx-FRAGMENTS.vst3",
+      "com.arturia.component.Efx-FRAGMENTS"
+    ],
+    "stemAliases": [
+      "Efx FRAGMENTS"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:efxmotions",
+    "name": "Efx MOTIONS",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Efx-MOTIONS.vst",
+      "com.Arturia.Efx-MOTIONS.vst3",
+      "com.arturia.component.Efx-MOTIONS"
+    ],
+    "stemAliases": [
+      "Efx MOTIONS"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:efxrefract",
+    "name": "Efx REFRACT",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Efx-REFRACT.vst",
+      "com.Arturia.Efx-REFRACT.vst3",
+      "com.arturia.component.Efx-REFRACT"
+    ],
+    "stemAliases": [
+      "Efx REFRACT"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:emulatoriiv",
+    "name": "Emulator II V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Emulator-II-V.vst",
+      "com.Arturia.Emulator-II-V.vst3",
+      "com.arturia.component.Emulator-II-V"
+    ],
+    "stemAliases": [
+      "Emulator II V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:eqsitral295",
+    "name": "EQ SITRAL-295",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.EQ-SITRAL-295.vst",
+      "com.Arturia.EQ-SITRAL-295.vst3",
+      "com.arturia.component.EQ-SITRAL-295"
+    ],
+    "stemAliases": [
+      "EQ SITRAL-295"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:farfisav",
+    "name": "Farfisa V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Farfisa-V.vst",
+      "com.Arturia.Farfisa-V.vst3",
+      "com.arturia.component.Farfisa-V"
+    ],
+    "stemAliases": [
+      "Farfisa V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:filterm12",
+    "name": "Filter M12",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Filter-M12.vst",
+      "com.Arturia.Filter-M12.vst3",
+      "com.arturia.component.Filter-M12"
+    ],
+    "stemAliases": [
+      "Filter M12"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:filtermini",
+    "name": "Filter MINI",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Filter-MINI.vst",
+      "com.Arturia.Filter-MINI.vst3",
+      "com.arturia.component.Filter-MINI"
+    ],
+    "stemAliases": [
+      "Filter MINI"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:filterms20",
+    "name": "Filter MS-20",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Filter-MS-20.vst",
+      "com.Arturia.Filter-MS-20.vst3",
+      "com.arturia.component.Filter-MS-20"
+    ],
+    "stemAliases": [
+      "Filter MS-20"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:filtersem",
+    "name": "Filter SEM",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Filter-SEM.vst",
+      "com.Arturia.Filter-SEM.vst3",
+      "com.arturia.component.Filter-SEM"
+    ],
+    "stemAliases": [
+      "Filter SEM"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:flangerbl20",
+    "name": "Flanger BL-20",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Flanger-BL-20.vst",
+      "com.Arturia.Flanger-BL-20.vst3",
+      "com.arturia.component.Flanger-BL-20"
+    ],
+    "stemAliases": [
+      "Flanger BL-20"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:jun6v",
+    "name": "Jun-6 V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Jun-6-V.vst",
+      "com.Arturia.Jun-6-V.vst3",
+      "com.arturia.component.Jun-6-V"
+    ],
+    "stemAliases": [
+      "Jun-6 V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:jup8v4",
+    "name": "Jup-8 V4",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Jup-8-V4.vst",
+      "com.Arturia.Jup-8-V4.vst3",
+      "com.arturia.component.Jup-8-V4"
+    ],
+    "stemAliases": [
+      "Jup-8 V4"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:korgms20v",
+    "name": "KORG MS-20 V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.KORG-MS-20-V.vst",
+      "com.Arturia.KORG-MS-20-V.vst3",
+      "com.arturia.component.KORG-MS-20-V"
+    ],
+    "stemAliases": [
+      "KORG MS-20 V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:matrix12v2",
+    "name": "Matrix-12 V2",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Matrix-12-V2.vst",
+      "com.Arturia.Matrix-12-V2.vst3",
+      "com.arturia.component.Matrix-12-V2"
+    ],
+    "stemAliases": [
+      "Matrix-12 V2"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:mellotronv",
+    "name": "Mellotron V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Mellotron-V.vst",
+      "com.Arturia.Mellotron-V.vst3",
+      "com.arturia.component.Mellotron-V"
+    ],
+    "stemAliases": [
+      "Mellotron V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:minifreakv",
+    "name": "MiniFreak V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.MiniFreak-V.vst",
+      "com.Arturia.MiniFreak-V.vst3",
+      "com.arturia.component.MiniFreak-V"
+    ],
+    "stemAliases": [
+      "MiniFreak V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:miniv4",
+    "name": "Mini V4",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Mini-V4.vst",
+      "com.Arturia.Mini-V4.vst3",
+      "com.arturia.component.Mini-V4"
+    ],
+    "stemAliases": [
+      "Mini V4"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:modularv3",
+    "name": "Modular V3",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Modular-V3.vst",
+      "com.Arturia.Modular-V3.vst3",
+      "com.arturia.component.Modular-V3"
+    ],
+    "stemAliases": [
+      "Modular V3"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:opxav",
+    "name": "OP-Xa V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.OP-Xa-V.vst",
+      "com.Arturia.OP-Xa-V.vst3",
+      "com.arturia.component.OP-Xa-V"
+    ],
+    "stemAliases": [
+      "OP-Xa V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:phaserbitron",
+    "name": "Phaser BI-TRON",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Phaser-BI-TRON.vst",
+      "com.Arturia.Phaser-BI-TRON.vst3",
+      "com.arturia.component.Phaser-BI-TRON"
+    ],
+    "stemAliases": [
+      "Phaser BI-TRON"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:pianov3",
+    "name": "Piano V3",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Piano-V3.vst",
+      "com.Arturia.Piano-V3.vst3",
+      "com.arturia.component.Piano-V3"
+    ],
+    "stemAliases": [
+      "Piano V3"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:pigments",
+    "name": "Pigments",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/pigments/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/pigments/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Pigments.vst",
+      "com.Arturia.Pigments.vst3",
+      "com.arturia.component.Pigments"
+    ],
+    "stemAliases": [
+      "Pigments"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:pre1973",
+    "name": "Pre 1973",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Pre-1973.vst",
+      "com.Arturia.Pre-1973.vst3",
+      "com.arturia.component.Pre-1973"
+    ],
+    "stemAliases": [
+      "Pre 1973"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:pretrida",
+    "name": "Pre TridA",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Pre-TridA.vst",
+      "com.Arturia.Pre-TridA.vst3",
+      "com.arturia.component.Pre-TridA"
+    ],
+    "stemAliases": [
+      "Pre TridA"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:prev76",
+    "name": "Pre V76",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Pre-V76.vst",
+      "com.Arturia.Pre-V76.vst3",
+      "com.arturia.component.Pre-V76"
+    ],
+    "stemAliases": [
+      "Pre V76"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:prophet5v",
+    "name": "Prophet-5 V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Prophet-5-V.vst",
+      "com.Arturia.Prophet-5-V.vst3",
+      "com.arturia.component.Prophet-5-V"
+    ],
+    "stemAliases": [
+      "Prophet-5 V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:prophetvsv",
+    "name": "Prophet-VS V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Prophet-VS-V.vst",
+      "com.Arturia.Prophet-VS-V.vst3",
+      "com.arturia.component.Prophet-VS-V"
+    ],
+    "stemAliases": [
+      "Prophet-VS V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:revintensity",
+    "name": "Rev INTENSITY",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Rev-INTENSITY.vst",
+      "com.Arturia.Rev-INTENSITY.vst3",
+      "com.arturia.component.Rev-INTENSITY"
+    ],
+    "stemAliases": [
+      "Rev INTENSITY"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:revlx24",
+    "name": "Rev LX-24",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Rev-LX-24.vst",
+      "com.Arturia.Rev-LX-24.vst3",
+      "com.arturia.component.Rev-LX-24"
+    ],
+    "stemAliases": [
+      "Rev LX-24"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:revplate140",
+    "name": "Rev PLATE-140",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Rev-PLATE-140.vst",
+      "com.Arturia.Rev-PLATE-140.vst3",
+      "com.arturia.component.Rev-PLATE-140"
+    ],
+    "stemAliases": [
+      "Rev PLATE-140"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:revspring636",
+    "name": "Rev SPRING-636",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Rev-SPRING-636.vst",
+      "com.Arturia.Rev-SPRING-636.vst3",
+      "com.arturia.component.Rev-SPRING-636"
+    ],
+    "stemAliases": [
+      "Rev SPRING-636"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:rotarycls222",
+    "name": "Rotary CLS-222",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Rotary-CLS-222.vst",
+      "com.Arturia.Rotary-CLS-222.vst3",
+      "com.arturia.component.Rotary-CLS-222"
+    ],
+    "stemAliases": [
+      "Rotary CLS-222"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:semv2",
+    "name": "SEM V2",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.SEM-V2.vst",
+      "com.Arturia.SEM-V2.vst3",
+      "com.arturia.component.SEM-V2"
+    ],
+    "stemAliases": [
+      "SEM V2"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:solinav2",
+    "name": "Solina V2",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Solina-V2.vst",
+      "com.Arturia.Solina-V2.vst3",
+      "com.arturia.component.Solina-V2"
+    ],
+    "stemAliases": [
+      "Solina V2"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:sq80v",
+    "name": "SQ80 V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.SQ80-V.vst",
+      "com.Arturia.SQ80-V.vst3",
+      "com.arturia.component.SQ80-V"
+    ],
+    "stemAliases": [
+      "SQ80 V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:stage73v2",
+    "name": "Stage-73 V2",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Stage-73-V2.vst",
+      "com.Arturia.Stage-73-V2.vst3",
+      "com.arturia.component.Stage-73-V2"
+    ],
+    "stemAliases": [
+      "Stage-73 V2"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:synclavierv",
+    "name": "Synclavier V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Synclavier-V.vst",
+      "com.Arturia.Synclavier-V.vst3",
+      "com.arturia.component.Synclavier-V"
+    ],
+    "stemAliases": [
+      "Synclavier V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:synthiv",
+    "name": "Synthi V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Synthi-V.vst",
+      "com.Arturia.Synthi-V.vst3",
+      "com.arturia.component.Synthi-V"
+    ],
+    "stemAliases": [
+      "Synthi V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:tapemellofi",
+    "name": "Tape MELLO-FI",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-effects/fx-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Tape-MELLO-FI.vst",
+      "com.Arturia.Tape-MELLO-FI.vst3",
+      "com.arturia.component.Tape-MELLO-FI"
+    ],
+    "stemAliases": [
+      "Tape MELLO-FI"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:vocoderv",
+    "name": "Vocoder V",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Vocoder-V.vst",
+      "com.Arturia.Vocoder-V.vst3",
+      "com.arturia.component.Vocoder-V"
+    ],
+    "stemAliases": [
+      "Vocoder V"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:voxcontinentalv2",
+    "name": "VOX Continental V2",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.VOX-Continental-V2.vst",
+      "com.Arturia.VOX-Continental-V2.vst3",
+      "com.arturia.component.VOX-Continental-V2"
+    ],
+    "stemAliases": [
+      "VOX Continental V2"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "arturia:wurliv3",
+    "name": "Wurli V3",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.Arturia.Wurli-V3.vst",
+      "com.Arturia.Wurli-V3.vst3",
+      "com.arturia.component.Wurli-V3"
+    ],
+    "stemAliases": [
+      "Wurli V3"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:airwindowsconsolidated",
+    "name": "Airwindows Consolidated",
+    "vendor": "Airwindows",
+    "sourceURL": "https://api.github.com/repos/baconpaul/airwin2rack/releases/tags/DAWPlugin",
+    "actionURL": "https://github.com/baconpaul/airwin2rack/releases/tag/DAWPlugin",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.airwindows.all-windows"
+    ],
+    "stemAliases": [
+      "Airwindows Consolidated"
+    ],
+    "parser": "airwindows-consolidated",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:ampegsvtvrclassic",
+    "name": "Ampeg SVTVR Classic",
+    "vendor": "Plugin Alliance",
+    "sourceURL": "https://www.plugin-alliance.com/products/svt-vr-classic",
+    "actionURL": "https://www.plugin-alliance.com/products/svt-vr-classic",
+    "managerName": "Plugin Alliance Installation Manager",
+    "bundleIDAliases": [
+      "com.plugin-alliance.au.ampegsvtvrclassic",
+      "com.plugin-alliance.vst2.ampegsvtvrclassic",
+      "com.plugin-alliance.vst3.ampegsvtvrclassic"
+    ],
+    "stemAliases": [
+      "Ampeg SVTVR Classic"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:appleasaf",
+    "name": "Apple ASAF",
+    "vendor": "Apple",
+    "sourceURL": "https://developer.apple.com/videos/play/meet-with-apple/223/",
+    "actionURL": "https://developer.apple.com/videos/play/meet-with-apple/223/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.Apple.Channels",
+      "com.Apple.ChannelsRenderer",
+      "com.Apple.Export",
+      "com.Apple.Object",
+      "com.Apple.ObjectRenderer",
+      "com.Apple.ObjectToScene",
+      "com.Apple.Panner",
+      "com.Apple.Scene",
+      "com.Apple.SceneRenderer"
+    ],
+    "stemAliases": [
+      "ASAF Channels Renderer",
+      "ASAF Channels",
+      "ASAF Export",
+      "ASAF Object Renderer",
+      "ASAF Object to Scene",
+      "ASAF Object",
+      "ASAF Panner",
+      "ASAF Scene Renderer",
+      "ASAF Scene",
+      "Apple ASAF"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:avalonvt747sp",
+    "name": "Avalon VT-747SP",
+    "vendor": "Kazrog",
+    "sourceURL": "https://kazrog-knowledge-bas.instantdocsbase.com/help/avalon-vt-747sp-version-history",
+    "actionURL": "https://kazrog.com/account",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.Kazrog.Avalon747"
+    ],
+    "stemAliases": [
+      "Avalon VT-747SP"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:bassdrive",
+    "name": "BassDrive",
+    "vendor": "Airwindows",
+    "sourceURL": "https://www.airwindows.com/vsts/",
+    "actionURL": "https://www.airwindows.com/vsts/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.airwindows.BassDrive",
+      "com.airwindows.audiounit.BassDrive"
+    ],
+    "stemAliases": [
+      "BassDrive"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:bxconsolefocusritesc",
+    "name": "bx_console Focusrite SC",
+    "vendor": "Plugin Alliance",
+    "sourceURL": "https://www.plugin-alliance.com/products/bx_console-focusrite-sc",
+    "actionURL": "https://www.plugin-alliance.com/products/bx_console-focusrite-sc",
+    "managerName": "Plugin Alliance Installation Manager",
+    "bundleIDAliases": [
+      "com.plugin-alliance.au.bxconsolefocusritesc",
+      "com.plugin-alliance.vst2.bxconsolefocusritesc",
+      "com.plugin-alliance.vst3.bxconsolefocusritesc"
+    ],
+    "stemAliases": [
+      "bx_console Focusrite SC"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:bxgreenscreamer",
+    "name": "bx_greenscreamer",
+    "vendor": "Plugin Alliance",
+    "sourceURL": "https://www.plugin-alliance.com/products/bx_greenscreamer",
+    "actionURL": "https://www.plugin-alliance.com/products/bx_greenscreamer",
+    "managerName": "Plugin Alliance Installation Manager",
+    "bundleIDAliases": [
+      "com.plugin-alliance.au.bxgreenscreamer",
+      "com.plugin-alliance.vst2.bxgreenscreamer",
+      "com.plugin-alliance.vst3.bxgreenscreamer"
+    ],
+    "stemAliases": [
+      "bx_greenscreamer"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:bxmasterdeskclassic",
+    "name": "bx_masterdesk Classic",
+    "vendor": "Plugin Alliance",
+    "sourceURL": "https://www.plugin-alliance.com/products/bx_masterdesk-classic",
+    "actionURL": "https://www.plugin-alliance.com/products/bx_masterdesk-classic",
+    "managerName": "Plugin Alliance Installation Manager",
+    "bundleIDAliases": [
+      "com.plugin-alliance.au.bxmasterdesklite",
+      "com.plugin-alliance.vst2.bxmasterdesklite",
+      "com.plugin-alliance.vst3.bxmasterdesklite"
+    ],
+    "stemAliases": [
+      "bx_masterdesk Classic"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:bxsubfilter",
+    "name": "bx_subfilter",
+    "vendor": "Plugin Alliance",
+    "sourceURL": "https://www.plugin-alliance.com/products/bx_subfilter",
+    "actionURL": "https://www.plugin-alliance.com/products/bx_subfilter",
+    "managerName": "Plugin Alliance Installation Manager",
+    "bundleIDAliases": [
+      "com.plugin-alliance.au.bxsubfilter",
+      "com.plugin-alliance.vst2.bxsubfilter",
+      "com.plugin-alliance.vst3.bxsubfilter"
+    ],
+    "stemAliases": [
+      "bx_subfilter"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:console7buss",
+    "name": "Console7Buss",
+    "vendor": "Airwindows",
+    "sourceURL": "https://www.airwindows.com/vsts/",
+    "actionURL": "https://www.airwindows.com/vsts/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.airwindows.audiounit.Console7Buss"
+    ],
+    "stemAliases": [
+      "Console7Buss"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:console7cascade",
+    "name": "Console7Cascade",
+    "vendor": "Airwindows",
+    "sourceURL": "https://www.airwindows.com/vsts/",
+    "actionURL": "https://www.airwindows.com/vsts/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.airwindows.audiounit.Console7Cascade"
+    ],
+    "stemAliases": [
+      "Console7Cascade"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:console7channel",
+    "name": "Console7Channel",
+    "vendor": "Airwindows",
+    "sourceURL": "https://www.airwindows.com/vsts/",
+    "actionURL": "https://www.airwindows.com/vsts/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.airwindows.audiounit.Console7Channel"
+    ],
+    "stemAliases": [
+      "Console7Channel"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:cowboyharp",
+    "name": "Cowboy Harp",
+    "vendor": "NNAudio",
+    "sourceURL": "https://nnaud.io/product/cowboy-harp-free-jaw-harp-plugin",
+    "actionURL": "https://nnaud.io/product/cowboy-harp-free-jaw-harp-plugin",
+    "managerName": "NNAudio Access",
+    "bundleIDAliases": [
+      "com.NNAudio.cowboyharp"
+    ],
+    "stemAliases": [
+      "Cowboy Harp"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:dubcenter",
+    "name": "DubCenter",
+    "vendor": "Airwindows",
+    "sourceURL": "https://www.airwindows.com/vsts/",
+    "actionURL": "https://www.airwindows.com/vsts/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.airwindows.DubCenter",
+      "com.airwindows.audiounit.DubCenter"
+    ],
+    "stemAliases": [
+      "DubCenter"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:dubstation15",
+    "name": "DubStation_15",
+    "vendor": "Audio Damage",
+    "sourceURL": "https://www.audiodamage.com/pages/free-and-legacy",
+    "actionURL": "https://www.audiodamage.com/pages/free-and-legacy",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.audiodamage.dubstation_15"
+    ],
+    "stemAliases": [
+      "DubStation_15"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:dubsub",
+    "name": "DubSub",
+    "vendor": "Airwindows",
+    "sourceURL": "https://www.airwindows.com/vsts/",
+    "actionURL": "https://www.airwindows.com/vsts/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.airwindows.DubSub",
+      "com.airwindows.audiounit.DubSub"
+    ],
+    "stemAliases": [
+      "DubSub"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:echoboy",
+    "name": "EchoBoy",
+    "vendor": "Soundtoys",
+    "sourceURL": "https://www.soundtoys.com/release-log/",
+    "actionURL": "https://www.soundtoys.com/release-log/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.soundtoys.audiounit.EchoBoy",
+      "com.soundtoys.vst.EchoBoy",
+      "com.soundtoys.vst3.EchoBoy"
+    ],
+    "stemAliases": [
+      "EchoBoy"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:echoboyjr",
+    "name": "EchoBoyJr",
+    "vendor": "Soundtoys",
+    "sourceURL": "https://www.soundtoys.com/release-log/",
+    "actionURL": "https://www.soundtoys.com/release-log/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.soundtoys.audiounit.EchoBoyJr",
+      "com.soundtoys.vst.EchoBoyJr",
+      "com.soundtoys.vst3.EchoBoyJr"
+    ],
+    "stemAliases": [
+      "EchoBoyJr"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:edgeduomicemulations",
+    "name": "Edge Duo Mic Emulations",
+    "vendor": "Antelope Audio",
+    "sourceURL": "https://support.antelopeaudio.com/en/support/solutions/articles/42000054545-edge-duo-download-section",
+    "actionURL": "https://support.antelopeaudio.com/en/support/solutions/articles/42000054545-edge-duo-download-section",
+    "managerName": "Antelope Launcher",
+    "bundleIDAliases": [
+      "com.antelopeaudio.nativeplugins.edgeduo"
+    ],
+    "stemAliases": [
+      "Edge Duo Mic Emulations"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:insight2",
+    "name": "Insight 2",
+    "vendor": "iZotope",
+    "sourceURL": "https://izotope.com/pages/release-notes/insight",
+    "actionURL": "https://izotope.com/pages/release-notes/insight",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.izotope.AU.INSIGHT2",
+      "com.izotope.VST.INSIGHT2",
+      "com.izotope.VST3.INSIGHT2"
+    ],
+    "stemAliases": [
+      "iZInsight2AUHook",
+      "Insight 2"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:kelvin",
+    "name": "Kelvin",
+    "vendor": "Tone Projects",
+    "sourceURL": "https://www.toneprojects.com/kelvin-tone-shaper.html",
+    "actionURL": "https://www.toneprojects.com/kelvin-tone-shaper.html",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.ToneProjects.Kelvin"
+    ],
+    "stemAliases": [
+      "Kelvin"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:kompletekontrol",
+    "name": "Komplete Kontrol",
+    "vendor": "Native Instruments",
+    "sourceURL": "https://support.native-instruments.com/support/solutions/articles/69000879296-compatibility-of-native-instruments-products-on-macos",
+    "actionURL": "https://support.native-instruments.com/support/solutions/articles/69000879296-compatibility-of-native-instruments-products-on-macos",
+    "managerName": "Native Access",
+    "bundleIDAliases": [
+      "Komplete Kontrol.MusicDevice.component",
+      "Komplete Kontrol.vst3"
+    ],
+    "stemAliases": [
+      "Komplete Kontrol"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:limitless",
+    "name": "Limitless",
+    "vendor": "DMGAudio",
+    "sourceURL": "https://dmgaudio.com/products_limitless.php",
+    "actionURL": "https://dmgaudio.com/products_limitless.php",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.DMGAudio.Limitless.AU",
+      "com.DMGAudio.Limitless.VST",
+      "com.DMGAudio.Limitless.VST3"
+    ],
+    "stemAliases": [
+      "Limitless"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:mariana",
+    "name": "Mariana",
+    "vendor": "Moog",
+    "sourceURL": "https://software.moogmusic.com/softwareUpdate/mariana?languageSelect=en",
+    "actionURL": "https://software.moogmusic.com/softwareUpdate/mariana?languageSelect=en",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.moogmusic.mariana"
+    ],
+    "stemAliases": [
+      "Mariana"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:maselecmea2",
+    "name": "Maselec MEA-2",
+    "vendor": "Relab Development",
+    "sourceURL": "https://relabdevelopment.com/downloads",
+    "actionURL": "https://relabdevelopment.com/downloads",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.RelabDevelopment.MaselecMEA2"
+    ],
+    "stemAliases": [
+      "Maselec MEA-2"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:materialcomp",
+    "name": "Material Comp",
+    "vendor": "VoosteQ",
+    "sourceURL": "https://www.voosteq.com/support/",
+    "actionURL": "https://www.voosteq.com/support/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.VoosteQ.MaterialComp"
+    ],
+    "stemAliases": [
+      "Material Comp"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:mndala2",
+    "name": "MNDALA 2",
+    "vendor": "MNTRA",
+    "sourceURL": "https://shop.mntra.io/engine",
+    "actionURL": "https://shop.mntra.io/engine",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.Mntra.Mndala"
+    ],
+    "stemAliases": [
+      "MNDALA 2"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:modelnchannel",
+    "name": "Model N Channel",
+    "vendor": "VoosteQ",
+    "sourceURL": "https://www.voosteq.com/support/",
+    "actionURL": "https://www.voosteq.com/support/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.VoosteQ.Model_N_Channel"
+    ],
+    "stemAliases": [
+      "Model N Channel"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:mvmeter2",
+    "name": "mvMeter2",
+    "vendor": "TBProAudio",
+    "sourceURL": "https://www.tbproaudio.de/products/mvmeter2",
+    "actionURL": "https://www.tbproaudio.de/products/mvmeter2",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.TBProAudio.audiounit.mvMeter2",
+      "com.TBProAudio.vst.mvMeter2",
+      "com.TBProAudio.vst3.mvMeter2"
+    ],
+    "stemAliases": [
+      "mvMeter2"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:oxfordinflator",
+    "name": "Oxford Inflator",
+    "vendor": "Sonnox",
+    "sourceURL": "https://sonnox-installers.sonnox.workers.dev",
+    "actionURL": "https://sonnox.com/installers",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.sonnox.OxfordInflator"
+    ],
+    "stemAliases": [
+      "Oxford Inflator"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:ozone11",
+    "name": "Ozone 11",
+    "vendor": "iZotope",
+    "sourceURL": "https://izotope.com/pages/legacy-products",
+    "actionURL": "https://izotope.com/pages/legacy-products",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.izotope.AU.OZONE11CLTY",
+      "com.izotope.AU.OZONE11DYN",
+      "com.izotope.AU.OZONE11DYNEQ",
+      "com.izotope.AU.OZONE11EQ",
+      "com.izotope.AU.OZONE11EXCR",
+      "com.izotope.AU.OZONE11IMG",
+      "com.izotope.AU.OZONE11IMP",
+      "com.izotope.AU.OZONE11LEF",
+      "com.izotope.AU.OZONE11MAX",
+      "com.izotope.AU.OZONE11MEQ",
+      "com.izotope.AU.OZONE11MREBAL",
+      "com.izotope.AU.OZONE11MS",
+      "com.izotope.AU.OZONE11SSHPR",
+      "com.izotope.AU.OZONE11STBL",
+      "com.izotope.AU.OZONE11VCOMP",
+      "com.izotope.AU.OZONE11VEQ",
+      "com.izotope.AU.OZONE11VLIM",
+      "com.izotope.AU.OZONE11VTAPE",
+      "com.izotope.VST3.OZONE11CLTY",
+      "com.izotope.VST3.OZONE11DYN",
+      "com.izotope.VST3.OZONE11DYNEQ",
+      "com.izotope.VST3.OZONE11EQ",
+      "com.izotope.VST3.OZONE11EXCR",
+      "com.izotope.VST3.OZONE11IMG",
+      "com.izotope.VST3.OZONE11IMP",
+      "com.izotope.VST3.OZONE11LEF",
+      "com.izotope.VST3.OZONE11MAX",
+      "com.izotope.VST3.OZONE11MEQ",
+      "com.izotope.VST3.OZONE11MREBAL",
+      "com.izotope.VST3.OZONE11MS",
+      "com.izotope.VST3.OZONE11SSHPR",
+      "com.izotope.VST3.OZONE11STBL",
+      "com.izotope.VST3.OZONE11VCOMP",
+      "com.izotope.VST3.OZONE11VEQ",
+      "com.izotope.VST3.OZONE11VLIM",
+      "com.izotope.VST3.OZONE11VTAPE"
+    ],
+    "stemAliases": [
+      "iZOzone11AUHook",
+      "iZOzone11ClarityAUHook",
+      "iZOzone11DynamicEQAUHook",
+      "iZOzone11DynamicsAUHook",
+      "iZOzone11EqualizerAUHook",
+      "iZOzone11ExciterAUHook",
+      "iZOzone11ImagerAUHook",
+      "iZOzone11ImpactAUHook",
+      "iZOzone11LowEndFocusAUHook",
+      "iZOzone11MasterRebalanceAUHook",
+      "iZOzone11MatchEQAUHook",
+      "iZOzone11MaximizerAUHook",
+      "iZOzone11SpectralShaperAUHook",
+      "iZOzone11StabilizerAUHook",
+      "iZOzone11VintageCompressorAUHook",
+      "iZOzone11VintageEQAUHook",
+      "iZOzone11VintageLimiterAUHook",
+      "iZOzone11VintageTapeAUHook",
+      "Ozone 11 Clarity",
+      "Ozone 11 Dynamic EQ",
+      "Ozone 11 Dynamics",
+      "Ozone 11 Equalizer",
+      "Ozone 11 Exciter",
+      "Ozone 11 Imager",
+      "Ozone 11 Impact",
+      "Ozone 11 Low End Focus",
+      "Ozone 11 Master Rebalance",
+      "Ozone 11 Match EQ",
+      "Ozone 11 Maximizer",
+      "Ozone 11 Spectral Shaper",
+      "Ozone 11 Stabilizer",
+      "Ozone 11 Vintage Compressor",
+      "Ozone 11 Vintage EQ",
+      "Ozone 11 Vintage Limiter",
+      "Ozone 11 Vintage Tape",
+      "Ozone 11"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:p450mdneq",
+    "name": "P450 MDN EQ",
+    "vendor": "Pulsar Modular",
+    "sourceURL": "https://www.pulsarmodular.com/product/p455-mdn-sidecar/",
+    "actionURL": "https://www.pulsarmodular.com/product/p455-mdn-sidecar/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.PulsarModular.P450MDNEQ"
+    ],
+    "stemAliases": [
+      "P450 MDN EQ"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:p455mdnsidecar",
+    "name": "P455 MDN Sidecar",
+    "vendor": "Pulsar Modular",
+    "sourceURL": "https://www.pulsarmodular.com/product/p455-mdn-sidecar/",
+    "actionURL": "https://www.pulsarmodular.com/product/p455-mdn-sidecar/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.PulsarModular.P455MDNSidecar"
+    ],
+    "stemAliases": [
+      "P455 MDN Sidecar"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:presonusshell",
+    "name": "PreSonus Shell",
+    "vendor": "PreSonus",
+    "sourceURL": "https://support.presonus.com/hc/en-us/articles/360040222972-Installing-the-PreSonus-Hub",
+    "actionURL": "https://support.presonus.com/hc/en-us/articles/360040222972-Installing-the-PreSonus-Hub",
+    "managerName": "PreSonus Hub",
+    "bundleIDAliases": [
+      "com.presonus.aushell",
+      "com.presonus.vst3shell"
+    ],
+    "stemAliases": [
+      "PreSonus AU Shell",
+      "PreSonus VST3 Shell",
+      "PreSonus Shell"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:pressure5",
+    "name": "Pressure5",
+    "vendor": "Airwindows",
+    "sourceURL": "https://www.airwindows.com/vsts/",
+    "actionURL": "https://www.airwindows.com/vsts/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.airwindows.audiounit.Pressure5"
+    ],
+    "stemAliases": [
+      "Pressure5"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:pulsar1178",
+    "name": "Pulsar 1178",
+    "vendor": "Pulsar",
+    "sourceURL": "https://pulsar.audio/comp-1178/",
+    "actionURL": "https://pulsar.audio/comp-1178/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "audio.pulsar.1178"
+    ],
+    "stemAliases": [
+      "Pulsar 1178"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:pulsarmpeq",
+    "name": "Pulsar MP-EQ",
+    "vendor": "Pulsar",
+    "sourceURL": "https://pulsar.audio/mp-eq/",
+    "actionURL": "https://pulsar.audio/mp-eq/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "audio.pulsar.mp-eq"
+    ],
+    "stemAliases": [
+      "Pulsar MP-EQ"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:pulsarvmcomp",
+    "name": "Pulsar VM-Comp",
+    "vendor": "Pulsar",
+    "sourceURL": "https://pulsar.audio/vm-comp/",
+    "actionURL": "https://pulsar.audio/vm-comp/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "audio.pulsar.vm-comp"
+    ],
+    "stemAliases": [
+      "Pulsar VM-Comp"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:purestconsolebuss",
+    "name": "PurestConsoleBuss",
+    "vendor": "Airwindows",
+    "sourceURL": "https://www.airwindows.com/vsts/",
+    "actionURL": "https://www.airwindows.com/vsts/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.airwindows.PurestConsoleBuss",
+      "com.airwindows.audiounit.PurestConsoleBuss"
+    ],
+    "stemAliases": [
+      "PurestConsoleBuss"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:purestconsolechannel",
+    "name": "PurestConsoleChannel",
+    "vendor": "Airwindows",
+    "sourceURL": "https://www.airwindows.com/vsts/",
+    "actionURL": "https://www.airwindows.com/vsts/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.airwindows.PurestConsoleChannel",
+      "com.airwindows.audiounit.PurestConsoleChannel"
+    ],
+    "stemAliases": [
+      "PurestConsoleChannel"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:purestgain",
+    "name": "PurestGain",
+    "vendor": "Airwindows",
+    "sourceURL": "https://www.airwindows.com/vsts/",
+    "actionURL": "https://www.airwindows.com/vsts/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.airwindows.audiounit.PurestGain"
+    ],
+    "stemAliases": [
+      "PurestGain"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:rc20retrocolor",
+    "name": "RC-20 Retro Color",
+    "vendor": "XLN Audio",
+    "sourceURL": "https://www.xlnaudio.com/release_notes?filter=rc-20",
+    "actionURL": "https://www.xlnaudio.com/release_notes?filter=rc-20",
+    "managerName": "XLN Online Installer",
+    "bundleIDAliases": [
+      "com.xlnaudio.rc20retrocolor"
+    ],
+    "stemAliases": [
+      "RC-20 Retro Color"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:relabcolordrive",
+    "name": "Relab Color Drive",
+    "vendor": "Relab Development",
+    "sourceURL": "https://relabdevelopment.com/downloads",
+    "actionURL": "https://relabdevelopment.com/downloads",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.RelabDevelopment.RelabColorDrive"
+    ],
+    "stemAliases": [
+      "Relab Color Drive"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:rx9",
+    "name": "RX 9",
+    "vendor": "iZotope",
+    "sourceURL": "https://izotope.com/pages/legacy-products",
+    "actionURL": "https://izotope.com/pages/legacy-products",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.izotope.AU.RX9BREATHCTRL",
+      "com.izotope.AU.RX9CONNECT",
+      "com.izotope.AU.RX9DCLICK",
+      "com.izotope.AU.RX9DCLIP",
+      "com.izotope.AU.RX9DCRACKLE",
+      "com.izotope.AU.RX9DESS",
+      "com.izotope.AU.RX9DHUM",
+      "com.izotope.AU.RX9DLGDNOISE",
+      "com.izotope.AU.RX9DNOISE",
+      "com.izotope.AU.RX9DPLOS",
+      "com.izotope.AU.RX9DREVERB",
+      "com.izotope.AU.RX9GTRDNOISE",
+      "com.izotope.AU.RX9MONITOR",
+      "com.izotope.AU.RX9MTHDC",
+      "com.izotope.AU.RX9MUSICREBLNC",
+      "com.izotope.AU.RX9SPECEDITOR",
+      "com.izotope.VST.RX9BREATHCTRL",
+      "com.izotope.VST.RX9CONNECT",
+      "com.izotope.VST.RX9DCLICK",
+      "com.izotope.VST.RX9DCLIP",
+      "com.izotope.VST.RX9DCRACKLE",
+      "com.izotope.VST.RX9DESS",
+      "com.izotope.VST.RX9DHUM",
+      "com.izotope.VST.RX9DLGDNOISE",
+      "com.izotope.VST.RX9DNOISE",
+      "com.izotope.VST.RX9DPLOS",
+      "com.izotope.VST.RX9DREVERB",
+      "com.izotope.VST.RX9GTRDNOISE",
+      "com.izotope.VST.RX9MONITOR",
+      "com.izotope.VST.RX9MTHDC",
+      "com.izotope.VST3.RX9BREATHCTRL",
+      "com.izotope.VST3.RX9CONNECT",
+      "com.izotope.VST3.RX9DCLICK",
+      "com.izotope.VST3.RX9DCLIP",
+      "com.izotope.VST3.RX9DCRACKLE",
+      "com.izotope.VST3.RX9DESS",
+      "com.izotope.VST3.RX9DHUM",
+      "com.izotope.VST3.RX9DLGDNOISE",
+      "com.izotope.VST3.RX9DNOISE",
+      "com.izotope.VST3.RX9DPLOS",
+      "com.izotope.VST3.RX9DREVERB",
+      "com.izotope.VST3.RX9GTRDNOISE",
+      "com.izotope.VST3.RX9MONITOR",
+      "com.izotope.VST3.RX9MTHDC"
+    ],
+    "stemAliases": [
+      "iZRX9BreathControlAUHook",
+      "iZRX9ConnectAUHook",
+      "iZRX9De-clickAUHook",
+      "iZRX9De-clipAUHook",
+      "iZRX9De-crackleAUHook",
+      "iZRX9De-essAUHook",
+      "iZRX9De-humAUHook",
+      "iZRX9De-plosiveAUHook",
+      "iZRX9De-reverbAUHook",
+      "iZRX9GuitarDe-noiseAUHook",
+      "iZRX9MonitorAUHook",
+      "iZRX9MouthDe-clickAUHook",
+      "iZRX9MusicRebalanceARAAUHook",
+      "iZRX9SpectralDe-noiseAUHook",
+      "iZRX9SpectralEditorAUHook",
+      "iZRX9VoiceDe-noiseAUHook",
+      "RX 9 Breath Control",
+      "RX 9 Connect",
+      "RX 9 De-click",
+      "RX 9 De-clip",
+      "RX 9 De-crackle",
+      "RX 9 De-ess",
+      "RX 9 De-hum",
+      "RX 9 De-plosive",
+      "RX 9 De-reverb",
+      "RX 9 Guitar De-noise",
+      "RX 9 Monitor",
+      "RX 9 Mouth De-click",
+      "RX 9 Spectral De-noise",
+      "RX 9 Voice De-noise",
+      "RX 9"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:shadowhillsmasteringcompressor",
+    "name": "Shadow Hills Mastering Compressor",
+    "vendor": "Plugin Alliance",
+    "sourceURL": "https://www.plugin-alliance.com/products/mastering-compressor",
+    "actionURL": "https://www.plugin-alliance.com/products/mastering-compressor",
+    "managerName": "Plugin Alliance Installation Manager",
+    "bundleIDAliases": [
+      "com.plugin-alliance.au.shadowhillsmc",
+      "com.plugin-alliance.vst2.shadowhillsmc",
+      "com.plugin-alliance.vst3.shadowhillsmc"
+    ],
+    "stemAliases": [
+      "Shadow Hills Mastering Compressor"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:sonnoxlistenhub",
+    "name": "Sonnox ListenHub",
+    "vendor": "Sonnox",
+    "sourceURL": "https://sonnox-installers.sonnox.workers.dev",
+    "actionURL": "https://sonnox.com/installers",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.sonnox.listenhub"
+    ],
+    "stemAliases": [
+      "Sonnox ListenHub"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:splfreeranger",
+    "name": "SPL Free Ranger",
+    "vendor": "Plugin Alliance",
+    "sourceURL": "https://www.plugin-alliance.com/products/free-ranger",
+    "actionURL": "https://www.plugin-alliance.com/products/free-ranger",
+    "managerName": "Plugin Alliance Installation Manager",
+    "bundleIDAliases": [
+      "com.plugin-alliance.au.splfreeranger",
+      "com.plugin-alliance.vst2.splfreeranger",
+      "com.plugin-alliance.vst3.splfreeranger"
+    ],
+    "stemAliases": [
+      "SPL Free Ranger"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:spring",
+    "name": "Spring",
+    "vendor": "Eventide",
+    "sourceURL": "https://www.eventideaudio.com/downloads/?product=Spring",
+    "actionURL": "https://www.eventideaudio.com/downloads/?product=Spring",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.eventide.Spring"
+    ],
+    "stemAliases": [
+      "Spring"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:springs",
+    "name": "Springs",
+    "vendor": "AudioThing",
+    "sourceURL": "https://www.audiothing.net/effects/springs/",
+    "actionURL": "https://www.audiothing.net/effects/springs/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.AudioThing.Springs"
+    ],
+    "stemAliases": [
+      "Springs"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:sslfusionstereoimage",
+    "name": "SSL Fusion Stereo Image",
+    "vendor": "Solid State Logic",
+    "sourceURL": "https://ssl-support.zendesk.com/api/v2/help_center/en-gb/articles/4849510029085.json",
+    "actionURL": "https://support.solidstatelogic.com/hc/en-gb/articles/4849510029085-SSL-Plug-in-Downloads",
+    "managerName": "SSL Download Manager",
+    "bundleIDAliases": [
+      "com.SSL.SSLFusionStereoImage"
+    ],
+    "stemAliases": [
+      "SSL Fusion Stereo Image"
+    ],
+    "parser": "ssl",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:sslfusiontransformer",
+    "name": "SSL Fusion Transformer",
+    "vendor": "Solid State Logic",
+    "sourceURL": "https://ssl-support.zendesk.com/api/v2/help_center/en-gb/articles/4849510029085.json",
+    "actionURL": "https://support.solidstatelogic.com/hc/en-gb/articles/4849510029085-SSL-Plug-in-Downloads",
+    "managerName": "SSL Download Manager",
+    "bundleIDAliases": [
+      "com.SSL.SSLFusionTransformer"
+    ],
+    "stemAliases": [
+      "SSL Fusion Transformer"
+    ],
+    "parser": "ssl",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:ssllmc",
+    "name": "SSL LMC+",
+    "vendor": "Solid State Logic",
+    "sourceURL": "https://ssl-support.zendesk.com/api/v2/help_center/en-gb/articles/4849510029085.json",
+    "actionURL": "https://support.solidstatelogic.com/hc/en-gb/articles/4849510029085-SSL-Plug-in-Downloads",
+    "managerName": "SSL Download Manager",
+    "bundleIDAliases": [
+      "com.SSL.SSLLMC"
+    ],
+    "stemAliases": [
+      "SSL LMC+"
+    ],
+    "parser": "ssl",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:sublabxl",
+    "name": "SubLabXL",
+    "vendor": "Future Audio Workshop",
+    "sourceURL": "https://futureaudioworkshop.com/blog/",
+    "actionURL": "https://futureaudioworkshop.com/blog/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.FutureAudioWorkshop.SubLabXL"
+    ],
+    "stemAliases": [
+      "SubLabXL"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:tbtechkirchhoffeq",
+    "name": "TBTECH Kirchhoff-EQ",
+    "vendor": "Plugin Alliance",
+    "sourceURL": "https://www.plugin-alliance.com/products/kirchhoff-eq",
+    "actionURL": "https://www.plugin-alliance.com/products/kirchhoff-eq",
+    "managerName": "Plugin Alliance Installation Manager",
+    "bundleIDAliases": [
+      "com.pluginalliance.keq.plugin.au",
+      "com.pluginalliance.keq.plugin.vst"
+    ],
+    "stemAliases": [
+      "TBTECH Kirchhoff-EQ"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:tonalbalancecontrol2",
+    "name": "Tonal Balance Control 2",
+    "vendor": "iZotope",
+    "sourceURL": "https://izotope.com/pages/release-notes/tonal-balance-control",
+    "actionURL": "https://izotope.com/pages/release-notes/tonal-balance-control",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.izotope.AU.TBC2",
+      "com.izotope.VST.TBC2",
+      "com.izotope.VST3.TBC2"
+    ],
+    "stemAliases": [
+      "iZTonalBalanceControl2AUHook",
+      "Tonal Balance Control 2"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:totape9",
+    "name": "ToTape9",
+    "vendor": "Airwindows",
+    "sourceURL": "https://www.airwindows.com/vsts/",
+    "actionURL": "https://www.airwindows.com/vsts/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.airwindows.ToTape9",
+      "com.airwindows.audiounit.ToTape9"
+    ],
+    "stemAliases": [
+      "ToTape9"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:totape9mono",
+    "name": "ToTape9Mono",
+    "vendor": "Airwindows",
+    "sourceURL": "https://www.airwindows.com/vsts/",
+    "actionURL": "https://www.airwindows.com/vsts/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.airwindows.audiounit.ToTape9Mono"
+    ],
+    "stemAliases": [
+      "ToTape9Mono"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:tribecore",
+    "name": "TRIBE Core",
+    "vendor": "Tribe Instruments",
+    "sourceURL": "https://tribeinstruments.com/tribe-core/",
+    "actionURL": "https://tribeinstruments.com/tribe-core/",
+    "managerName": "TRIBE Hub",
+    "bundleIDAliases": [
+      "com.TribeInstruments.Core"
+    ],
+    "stemAliases": [
+      "TRIBE Core"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:tribedrums",
+    "name": "TRIBE Drums",
+    "vendor": "Tribe Instruments",
+    "sourceURL": "https://tribeinstruments.com/upgrading-from-tribe-player-2-to-tribe-core/",
+    "actionURL": "https://tribeinstruments.com/upgrading-from-tribe-player-2-to-tribe-core/",
+    "managerName": "TRIBE Manager",
+    "bundleIDAliases": [
+      "com.TribeInstruments.TribeDrums"
+    ],
+    "stemAliases": [
+      "TRIBE Drums"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:tribeplayer2",
+    "name": "TRIBE Player 2",
+    "vendor": "Tribe Instruments",
+    "sourceURL": "https://tribeinstruments.com/tribe-player-2-changelog/",
+    "actionURL": "https://tribeinstruments.com/tribe-player-2-changelog/",
+    "managerName": "TRIBE Manager",
+    "bundleIDAliases": [
+      "com.TribeInstruments.TribePlayer2"
+    ],
+    "stemAliases": [
+      "TRIBE Player 2"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:uadxfairchild660compressor",
+    "name": "UADx Fairchild 660 Compressor",
+    "vendor": "Universal Audio",
+    "sourceURL": "https://www.uaudio.com/pages/download-ua-connect",
+    "actionURL": "https://www.uaudio.com/pages/download-ua-connect",
+    "managerName": "UA Connect",
+    "bundleIDAliases": [
+      "com.uaudio.effects.U3AX"
+    ],
+    "stemAliases": [
+      "UADx Fairchild 660 Compressor"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:uadxla2atubecompressor",
+    "name": "UADx LA-2A Tube Compressor",
+    "vendor": "Universal Audio",
+    "sourceURL": "https://www.uaudio.com/pages/download-ua-connect",
+    "actionURL": "https://www.uaudio.com/pages/download-ua-connect",
+    "managerName": "UA Connect",
+    "bundleIDAliases": [
+      "com.uaudio.effects.U3DJ"
+    ],
+    "stemAliases": [
+      "UADx LA-2A Tube Compressor"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:uadxlexicon224digitalreverb",
+    "name": "UADx Lexicon 224 Digital Reverb",
+    "vendor": "Universal Audio",
+    "sourceURL": "https://www.uaudio.com/pages/download-ua-connect",
+    "actionURL": "https://www.uaudio.com/pages/download-ua-connect",
+    "managerName": "UA Connect",
+    "bundleIDAliases": [
+      "com.uaudio.effects.U39N"
+    ],
+    "stemAliases": [
+      "UADx Lexicon 224 Digital Reverb"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:uadxpulteceqp1aeq",
+    "name": "UADx Pultec EQP-1A EQ",
+    "vendor": "Universal Audio",
+    "sourceURL": "https://www.uaudio.com/pages/download-ua-connect",
+    "actionURL": "https://www.uaudio.com/pages/download-ua-connect",
+    "managerName": "UA Connect",
+    "bundleIDAliases": [
+      "com.uaudio.effects.U3AN"
+    ],
+    "stemAliases": [
+      "UADx Pultec EQP-1A EQ"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:uadxpultechlf3ceq",
+    "name": "UADx Pultec HLF-3C EQ",
+    "vendor": "Universal Audio",
+    "sourceURL": "https://www.uaudio.com/pages/download-ua-connect",
+    "actionURL": "https://www.uaudio.com/pages/download-ua-connect",
+    "managerName": "UA Connect",
+    "bundleIDAliases": [
+      "com.uaudio.effects.U3AP"
+    ],
+    "stemAliases": [
+      "UADx Pultec HLF-3C EQ"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:uadxpultecmeq5eq",
+    "name": "UADx Pultec MEQ-5 EQ",
+    "vendor": "Universal Audio",
+    "sourceURL": "https://www.uaudio.com/pages/download-ua-connect",
+    "actionURL": "https://www.uaudio.com/pages/download-ua-connect",
+    "managerName": "UA Connect",
+    "bundleIDAliases": [
+      "com.uaudio.effects.U3AR"
+    ],
+    "stemAliases": [
+      "UADx Pultec MEQ-5 EQ"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:valves",
+    "name": "Valves",
+    "vendor": "AudioThing",
+    "sourceURL": "https://www.audiothing.net/effects/valves/",
+    "actionURL": "https://www.audiothing.net/effects/valves/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.AudioThing.Valves"
+    ],
+    "stemAliases": [
+      "Valves"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "audit:xo",
+    "name": "XO",
+    "vendor": "XLN Audio",
+    "sourceURL": "https://www.xlnaudio.com/release_notes?filter=xo",
+    "actionURL": "https://www.xlnaudio.com/release_notes?filter=xo",
+    "managerName": "XLN Online Installer",
+    "bundleIDAliases": [
+      "com.xlnaudio.xo"
+    ],
+    "stemAliases": [
+      "XO"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "fabfilter:pro-q-3",
+    "name": "FabFilter Pro-Q 3",
+    "vendor": "FabFilter",
+    "sourceURL": "https://www.fabfilter.com/support/downloads",
+    "actionURL": "https://www.fabfilter.com/support/downloads",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.fabfilter.Pro-Q-3",
+      "com.fabfilter.Pro-Q.AU.3",
+      "com.fabfilter.Pro-Q.Vst.3",
+      "com.fabfilter.Pro-Q.Vst3.3"
+    ],
+    "stemAliases": [
+      "FabFilter Pro-Q 3",
+      "Pro-Q 3"
+    ],
+    "parser": "fabfilter-proq3",
+    "vst2Maximum": null
+  },
+  {
+    "id": "fabfilter:pro-q-4",
+    "name": "FabFilter Pro-Q 4",
+    "vendor": "FabFilter",
+    "sourceURL": "https://www.fabfilter.com/download",
+    "actionURL": "https://www.fabfilter.com/download",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.fabfilter.Pro-Q-4",
+      "com.fabfilter.Pro-Q.Vst.4",
+      "com.fabfilter.Pro-Q.Vst3.4"
+    ],
+    "stemAliases": [
+      "FabFilter Pro-Q 4",
+      "Pro-Q 4"
+    ],
+    "parser": "fabfilter-proq4",
+    "vst2Maximum": null
+  },
+  {
+    "id": "manager:antelope-launcher",
+    "name": "Antelope Launcher",
+    "vendor": "Antelope Audio",
+    "sourceURL": null,
+    "actionURL": "https://support.antelopeaudio.com/en/support/solutions/articles/42000054545-edge-duo-download-section",
+    "managerName": "Antelope Launcher",
+    "bundleIDAliases": [
+      "Antelope Launcher"
+    ],
+    "stemAliases": [
+      "Antelope Launcher"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "manager:arturia-software-center",
+    "name": "Arturia Software Center",
+    "vendor": "Arturia",
+    "sourceURL": "https://www.arturia.com/products/software-instruments/v-collection/resources",
+    "actionURL": "https://www.arturia.com/support/asc",
+    "managerName": "Arturia Software Center",
+    "bundleIDAliases": [
+      "com.arturia.ArturiaSoftwareCenter"
+    ],
+    "stemAliases": [
+      "Arturia Software Center",
+      "ASC"
+    ],
+    "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "manager:native-access",
+    "name": "Native Access",
+    "vendor": "Native Instruments",
+    "sourceURL": "https://community.native-instruments.com/discussion/4823/official-update-status-native-access-current-version-3-4-0",
+    "actionURL": "https://www.native-instruments.com/en/specials/native-access/",
+    "managerName": "Native Access",
+    "bundleIDAliases": [
+      "com.native-instruments.nativeaccess2"
+    ],
+    "stemAliases": [
+      "Native Access"
+    ],
+    "parser": "native-access",
+    "vst2Maximum": null
+  },
+  {
+    "id": "manager:plugin-alliance-installation-manager",
+    "name": "Plugin Alliance Installation Manager",
+    "vendor": "Plugin Alliance",
+    "sourceURL": null,
+    "actionURL": "https://www.plugin-alliance.com/en/installation-manager.html",
+    "managerName": "Plugin Alliance Installation Manager",
+    "bundleIDAliases": [
+      "com.plugin-alliance.plugins.PAInstallationManager"
+    ],
+    "stemAliases": [
+      "Plugin Alliance Installation Manager"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "manager:presonus-hub",
+    "name": "PreSonus Hub",
+    "vendor": "PreSonus",
+    "sourceURL": null,
+    "actionURL": "https://support.presonus.com/hc/en-us/articles/360040222972-Installing-the-PreSonus-Hub",
+    "managerName": "PreSonus Hub",
+    "bundleIDAliases": [
+      "com.presonus.presonushub"
+    ],
+    "stemAliases": [
+      "PreSonus Hub"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "manager:ssl-download-manager",
+    "name": "SSL Download Manager",
+    "vendor": "Solid State Logic",
+    "sourceURL": null,
+    "actionURL": "https://support.solidstatelogic.com/hc/en-gb/articles/4849510029085-SSL-Plug-in-Downloads",
+    "managerName": "SSL Download Manager",
+    "bundleIDAliases": [
+      "com.solidstatelogic.downloadmanager"
+    ],
+    "stemAliases": [
+      "SSL Download Manager"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "manager:tribe-hub",
+    "name": "TRIBE Hub",
+    "vendor": "Tribe Instruments",
+    "sourceURL": "https://tribeinstruments.com/tribe-hub/",
+    "actionURL": "https://tribeinstruments.com/tribe-hub/",
+    "managerName": "TRIBE Hub",
+    "bundleIDAliases": [
+      "com.TribeInstruments.TribeHub"
+    ],
+    "stemAliases": [
+      "TRIBE Hub"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "manager:tribe-manager",
+    "name": "TRIBE Manager",
+    "vendor": "Tribe Instruments",
+    "sourceURL": null,
+    "actionURL": "https://tribeinstruments.com/tribe-player-2-changelog/",
+    "managerName": "TRIBE Manager",
+    "bundleIDAliases": [
+      "com.TribeInstruments.TribeManager"
+    ],
+    "stemAliases": [
+      "TRIBE Manager"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "manager:ua-connect",
+    "name": "UA Connect",
+    "vendor": "Universal Audio",
+    "sourceURL": null,
+    "actionURL": "https://www.uaudio.com/pages/download-ua-connect",
+    "managerName": "UA Connect",
+    "bundleIDAliases": [
+      "com.uaudio.ua-connect"
+    ],
+    "stemAliases": [
+      "UA Connect"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "manager:xln-online-installer",
+    "name": "XLN Online Installer",
+    "vendor": "XLN Audio",
+    "sourceURL": null,
+    "actionURL": "https://www.xlnaudio.com/installers",
+    "managerName": "XLN Online Installer",
+    "bundleIDAliases": [
+      "com.xlnaudio.xlnonlineinstaller"
+    ],
+    "stemAliases": [
+      "XLN Online Installer"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "native-instruments:kontakt-8",
+    "name": "Kontakt 8",
+    "vendor": "Native Instruments",
+    "sourceURL": "https://community.native-instruments.com/discussion/39/official-update-status-kontakt-current-version-8-15-0",
+    "actionURL": "https://www.native-instruments.com/pages/native-access",
+    "managerName": "Native Access",
+    "bundleIDAliases": [
+      "com.native-instruments.kontakt-8.component",
+      "com.native-instruments.kontakt-8.vst3"
+    ],
+    "stemAliases": [
+      "Kontakt 8"
+    ],
+    "parser": "audit",
+    "vst2Maximum": null
+  },
+  {
+    "id": "ssl:360-link",
+    "name": "SSL 360 Link",
+    "vendor": "Solid State Logic",
+    "sourceURL": "https://ssl-support.zendesk.com/api/v2/help_center/en-gb/articles/4849510029085.json",
+    "actionURL": "https://support.solidstatelogic.com/hc/en-gb/articles/4849510029085-SSL-Plug-in-Downloads",
+    "managerName": "SSL Download Manager",
+    "bundleIDAliases": [
+      "com.SSL.SSL360Link"
+    ],
+    "stemAliases": [
+      "SSL 360 Link"
+    ],
+    "parser": "ssl",
+    "vst2Maximum": null
+  },
+  {
+    "id": "ssl:360-link-bus-compressor",
+    "name": "SSL 360 Link Bus Compressor",
+    "vendor": "Solid State Logic",
+    "sourceURL": "https://ssl-support.zendesk.com/api/v2/help_center/en-gb/articles/4849510029085.json",
+    "actionURL": "https://support.solidstatelogic.com/hc/en-gb/articles/4849510029085-SSL-Plug-in-Downloads",
+    "managerName": "SSL Download Manager",
+    "bundleIDAliases": [
+      "com.SSL.SSL360BusCompressorLink"
+    ],
+    "stemAliases": [
+      "SSL 360 Link Bus Compressor",
+      "SSL 360 Link Bus Comp"
+    ],
+    "parser": "ssl",
+    "vst2Maximum": null
+  },
+  {
+    "id": "ssl:meter",
+    "name": "SSL Meter",
+    "vendor": "Solid State Logic",
+    "sourceURL": "https://ssl-support.zendesk.com/api/v2/help_center/en-gb/articles/4849510029085.json",
+    "actionURL": "https://support.solidstatelogic.com/hc/en-gb/articles/4849510029085-SSL-Plug-in-Downloads",
+    "managerName": "SSL Download Manager",
+    "bundleIDAliases": [
+      "com.SSL.SSLMeter"
+    ],
+    "stemAliases": [
+      "SSL Meter"
+    ],
+    "parser": "ssl",
+    "vst2Maximum": null
+  },
+  {
+    "id": "ssl:native-bus-compressor-2",
+    "name": "SSL Native Bus Compressor 2",
+    "vendor": "Solid State Logic",
+    "sourceURL": "https://ssl-support.zendesk.com/api/v2/help_center/en-gb/articles/4849510029085.json",
+    "actionURL": "https://support.solidstatelogic.com/hc/en-gb/articles/4849510029085-SSL-Plug-in-Downloads",
+    "managerName": "SSL Download Manager",
+    "bundleIDAliases": [
+      "com.SSL.SSLNativeBusCompressor2"
+    ],
+    "stemAliases": [
+      "SSL Native Bus Compressor 2"
+    ],
+    "parser": "ssl",
+    "vst2Maximum": null
+  },
+  {
+    "id": "ssl:native-channel-strip-2",
+    "name": "SSL Native Channel Strip 2",
+    "vendor": "Solid State Logic",
+    "sourceURL": "https://ssl-support.zendesk.com/api/v2/help_center/en-gb/articles/4849510029085.json",
+    "actionURL": "https://support.solidstatelogic.com/hc/en-gb/articles/4849510029085-SSL-Plug-in-Downloads",
+    "managerName": "SSL Download Manager",
+    "bundleIDAliases": [
+      "com.SSL.SSLNativeChannelStrip2"
+    ],
+    "stemAliases": [
+      "SSL Native Channel Strip 2"
+    ],
+    "parser": "ssl",
+    "vst2Maximum": null
+  },
+  {
+    "id": "uad:fairchild-670",
+    "name": "UADx Fairchild 670 Compressor",
+    "vendor": "Universal Audio",
+    "sourceURL": null,
+    "actionURL": "https://www.uaudio.com/pages/download-ua-connect",
+    "managerName": "UA Connect",
+    "bundleIDAliases": [
+      "com.uaudio.effects.U3AV"
+    ],
+    "stemAliases": [
+      "UADx Fairchild 670 Compressor",
+      "Fairchild 670"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "uhe:diva",
+    "name": "Diva",
+    "vendor": "u-he",
+    "sourceURL": "https://u-he.com/products/",
+    "actionURL": "https://u-he.com/products/diva/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.u-he.Diva",
+      "com.u-he.Diva.au",
+      "com.u-he.Diva.vst",
+      "com.u-he.Diva.vst3"
+    ],
+    "stemAliases": [
+      "Diva"
+    ],
+    "parser": "uhe",
+    "vst2Maximum": "1.4.8"
+  },
+  {
+    "id": "uhe:repro",
+    "name": "Repro",
+    "vendor": "u-he",
+    "sourceURL": "https://u-he.com/products/",
+    "actionURL": "https://u-he.com/products/repro/",
+    "managerName": null,
+    "bundleIDAliases": [
+      "com.u-he.Repro",
+      "com.u-he.Repro-1",
+      "com.u-he.Repro-1.au",
+      "com.u-he.Repro-1.vst",
+      "com.u-he.Repro-1.vst3",
+      "com.u-he.Repro-5",
+      "com.u-he.Repro-5.vst"
+    ],
+    "stemAliases": [
+      "Repro",
+      "Repro-1",
+      "Repro-5"
+    ],
+    "parser": "uhe",
+    "vst2Maximum": "1.1.3"
+  }
+]
