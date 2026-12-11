@@ -84,6 +84,7 @@ enum Inventory {
 
                 guard (format == .app) == appRoots.contains(root), accepts(format, in: root) else { continue }
                 let info = bundleInfo(at: url)
+                guard format != .au || !isAppleManufacturedAudioUnit(info) else { continue }
                 let bundleID = (info["CFBundleIdentifier"] as? String) ?? ""
                 let stem = url.deletingPathExtension().lastPathComponent
                 let vendor = vendor(in: info, bundleID: bundleID)
@@ -208,6 +209,14 @@ enum Inventory {
         if let name = (info["AudioComponents"] as? [[String: Any]])?.first?["name"] as? String,
            let separator = name.firstIndex(of: ":") { return String(name[..<separator]) }
         return bundleID.split(separator: ".").dropFirst().first.map(String.init) ?? "メーカー不明"
+    }
+
+    private static func isAppleManufacturedAudioUnit(_ info: [String: Any]) -> Bool {
+        let entries = info["AudioComponents"] as? [[String: Any]] ?? []
+        return !entries.isEmpty && entries.allSatisfy {
+            guard let manufacturer = $0["manufacturer"] as? String else { return false }
+            return manufacturer == "Appl" || manufacturer == "appl"
+        }
     }
 
     private static func declaredMembers(at url: URL, info: [String: Any], format: PluginFormat) -> [String] {

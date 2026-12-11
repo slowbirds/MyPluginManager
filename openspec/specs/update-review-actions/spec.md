@@ -94,6 +94,17 @@ Airwindowsの単体版は、対象形式の実行ファイルと、現在の公�
 - **WHEN** 製品に管理アプリ名が登録されているが、そのアプリを検出していない
 - **THEN** HTTPSの公式アクションURLがあれば「公式ページを開く」を提供する
 
+#### Scenario: Kazrog製品の更新先を開く
+
+- **WHEN** 登録済みのKazrog製品から更新先を開く
+- **THEN** 導入済みのKazrog Plugin Managerを開き、未導入または起動失敗時は同アプリの公式配布ページを開く。製品の版比較には引き続き製品別の公式情報を使う
+
+#### Scenario: iZotopeのライセンス移行前にBoris FX Hubを導入する
+
+- **WHEN** Boris FX Hubを導入したMacで既存のiZotope製品を確認する
+- **THEN** Hubを管理アプリ一覧に掲載して将来の統合管理先として案内し、各製品の更新先と既存の認証は維持しなければならない（SHALL）。Hubの検出を理由に再インストールや再認証を実行しない
+- **AND** Native Instruments製品とPlugin Alliance製品の管理先は従来どおりとする
+
 #### Scenario: 更新先を開いただけ
 
 - **WHEN** 利用者が更新先のアプリまたは公式ページを開く

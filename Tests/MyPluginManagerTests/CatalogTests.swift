@@ -16,6 +16,9 @@ final class CatalogTests: XCTestCase {
         XCTAssertEqual(Catalog.match(bundleID: "com.plugin-alliance.plugins.PAInstallationManager", stem: "PA-InstallationManager", vendor: "Plugin Alliance")?.id, "manager:plugin-alliance-installation-manager")
         XCTAssertEqual(Catalog.match(bundleID: "com.presonus.presonushub", stem: "PreSonus Hub", vendor: "PreSonus")?.id, "manager:presonus-hub")
         XCTAssertEqual(Catalog.match(bundleID: "com.TribeInstruments.TribeHub", stem: "TRIBE Hub", vendor: "Tribe Instruments")?.id, "manager:tribe-hub")
+        XCTAssertEqual(Catalog.match(bundleID: "com.Kazrog.KazrogPluginManager", stem: "Kazrog Plugin Manager", vendor: "Kazrog")?.id, "manager:kazrog-plugin-manager")
+        XCTAssertEqual(Catalog.match(bundleID: "com.borisfx.hub", stem: "Boris FX Hub", vendor: "Boris FX")?.id, "manager:boris-fx-hub")
+        XCTAssertNil(Catalog.match(bundleID: "com.borisfx.hub.uninstaller", stem: "Uninstall Boris FX Hub", vendor: "Boris FX"))
     }
     func testFixtureParsersAndFormatRules() throws {
         let diva = try XCTUnwrap(Catalog.entries.first { $0.id == "uhe:diva" })
@@ -115,5 +118,25 @@ final class CatalogTests: XCTestCase {
         let history = "<h1>Avalon VT-747SP - Version History</h1><p>Last updated on 24 Mar, 2026</p><strong>Version 1.0.8 - March 24, 2026</strong><p>Version 1.0.7 - October 25, 2025</p>"
         XCTAssertEqual(Catalog.parse(html: history, entry: entry), "1.0.8")
         XCTAssertNil(Catalog.parse(html: history.replacingOccurrences(of: "VT-747SP", with: "AD2055"), entry: entry))
+    }
+
+    func testAvalonRoutesToKazrogPluginManagerWhenInstalled() throws {
+        let entry = try XCTUnwrap(Catalog.entries.first { $0.id == "audit:avalonvt747sp" })
+        XCTAssertEqual(entry.managerName, "Kazrog Plugin Manager")
+        XCTAssertEqual(entry.actionURL, URL(string: "https://kazrog.com/pages/kazrog-plugin-manager"))
+        XCTAssertEqual(entry.parser, "audit")
+    }
+
+    @MainActor
+    func testManagerRoutingUsesKazrogAndKeepsIZotopeOnItsCurrentPage() throws {
+        let avalon = try XCTUnwrap(Catalog.entries.first { $0.id == "audit:avalonvt747sp" })
+        let insight = try XCTUnwrap(Catalog.entries.first { $0.id == "audit:insight2" })
+        let kazrog = URL(fileURLWithPath: "/Applications/Kazrog Plugin Manager.app")
+        let borisHub = URL(fileURLWithPath: "/Applications/BorisFX/Boris FX Hub/Boris FX Hub.app")
+
+        XCTAssertEqual(LibraryModel.destination(for: avalon, managerApps: [:])?.url, avalon.actionURL)
+        XCTAssertEqual(LibraryModel.destination(for: avalon, managerApps: ["Kazrog Plugin Manager": kazrog])?.url, kazrog)
+        XCTAssertEqual(LibraryModel.destination(for: insight, managerApps: ["Boris FX Hub": borisHub])?.url, insight.actionURL)
+        XCTAssertEqual(insight.managerName, nil)
     }
 }

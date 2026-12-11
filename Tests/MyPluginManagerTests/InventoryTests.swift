@@ -28,6 +28,70 @@ final class InventoryTests: XCTestCase {
         XCTAssertTrue(products.allSatisfy { $0.bundles[0].removalBlock == nil })
     }
 
+    func testAppleManufacturedAudioUnitsAreExcludedBeforeGrouping() throws {
+        let apple = try makeBundle(
+            "ASAF Object Renderer.component",
+            id: "com.Apple.ObjectRenderer",
+            version: "1.0",
+            audioComponents: ["Apple: ASAF Object Renderer"],
+            componentManufacturers: ["Appl"]
+        )
+        let lowercaseApple = try makeBundle(
+            "Apple Candidate.component",
+            id: "example.apple.candidate",
+            version: "1.0",
+            audioComponents: ["Apple: Candidate"],
+            componentManufacturers: ["appl"]
+        )
+        let thirdParty = try makeBundle(
+            "Example.component",
+            id: "org.example.effect",
+            version: "1.0",
+            audioComponents: ["Example: Effect"],
+            componentManufacturers: ["Exam"]
+        )
+
+        let products = Inventory.scan(roots: [temporaryRoot])
+        let bundles = products.flatMap(\.bundles)
+
+        XCTAssertFalse(bundles.contains { $0.bundleID == "com.Apple.ObjectRenderer" })
+        XCTAssertFalse(bundles.contains { $0.bundleID == "example.apple.candidate" })
+        XCTAssertTrue(bundles.contains { $0.bundleID == "org.example.effect" })
+        XCTAssertTrue(products.contains { $0.id.hasPrefix("unknown:AU:org.example.effect:") })
+        XCTAssertTrue(FileManager.default.fileExists(atPath: apple.path))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: lowercaseApple.path))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: thirdParty.path))
+    }
+
+    func testAmbiguousAndMixedAudioUnitManufacturersRemainVisible() throws {
+        _ = try makeBundle(
+            "Ambiguous.component",
+            id: "com.apple.ambiguous",
+            version: "1.0",
+            audioComponents: ["Apple: Named But Undeclared"]
+        )
+        _ = try makeBundle(
+            "Mixed.component",
+            id: "org.example.mixed",
+            version: "1.0",
+            audioComponents: ["Apple: AUBandpass", "Example: Effect"],
+            componentManufacturers: ["Appl", "Exam"]
+        )
+        _ = try makeBundle(
+            "Apple Named.vst3",
+            id: "com.apple.example.vst3",
+            version: "1.0",
+            audioComponents: ["Apple: Effect"],
+            componentManufacturers: ["Appl"]
+        )
+
+        let bundles = Inventory.scan(roots: [temporaryRoot]).flatMap(\.bundles)
+
+        XCTAssertTrue(bundles.contains { $0.bundleID == "com.apple.ambiguous" })
+        XCTAssertTrue(bundles.contains { $0.bundleID == "org.example.mixed" })
+        XCTAssertTrue(bundles.contains { $0.bundleID == "com.apple.example.vst3" })
+    }
+
     func testAAXBundlesAreRemovableAtPhysicalBundleGranularity() throws {
         try makeBundle("FabFilter Pro-Q 3.aaxplugin", id: "com.fabfilter.Pro-Q.AAX.3", version: "3.21")
         try makeBundle("Repro-1.aaxplugin", id: "com.u-he.Repro-1.aax", version: "V1.0")
@@ -110,7 +174,8 @@ final class InventoryTests: XCTestCase {
         _ name: String,
         id: String,
         version: String,
-        audioComponents: [String] = []
+        audioComponents: [String] = [],
+        componentManufacturers: [String] = []
     ) throws -> URL {
         let bundle = temporaryRoot.appendingPathComponent(name, isDirectory: true)
         let contents = bundle.appendingPathComponent("Contents", isDirectory: true)
@@ -121,7 +186,13 @@ final class InventoryTests: XCTestCase {
             "CFBundleShortVersionString": version
         ]
         if !audioComponents.isEmpty {
-            info["AudioComponents"] = audioComponents.map { ["name": $0] }
+            info["AudioComponents"] = audioComponents.enumerated().map { index, name in
+                var component: [String: String] = ["name": name]
+                if componentManufacturers.indices.contains(index) {
+                    component["manufacturer"] = componentManufacturers[index]
+                }
+                return component
+            }
         }
         let data = try PropertyListSerialization.data(fromPropertyList: info, format: .xml, options: 0)
         try data.write(to: contents.appendingPathComponent("Info.plist"))

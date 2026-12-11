@@ -1,6 +1,6 @@
 # MyPluginManager
 
-macOS に導入された AU・VST2・VST3・AAX・CLAP プラグインを形式ごとに一覧化し、対応済み製品について公式配布版との比較と更新先への移動を行う SwiftUI アプリです。0.2.1 は macOS 14 以降を対象にします。
+macOS に導入された AU・VST2・VST3・AAX・CLAP プラグインを形式ごとに一覧化し、対応済み製品について公式配布版との比較と更新先への移動を行う SwiftUI アプリです。0.2.2 は macOS 14 以降を対象にします。
 
 ## できること
 
@@ -12,6 +12,7 @@ macOS に導入された AU・VST2・VST3・AAX・CLAP プラグインを形式�
 
 ## 制限
 
+- メーカー情報でApple純正と確認できるAUは、一覧・版比較・更新確認・未登録製品の検出から除外します。ファイルはそのまま残ります。他社製AUやメーカー不明のAUは引き続き表示します。
 - AAX は `/Library/Application Support/Avid/Audio/Plug-Ins`、CLAP はシステムとユーザーの `Library/Audio/Plug-Ins/CLAP` をスキャンします。
 - 新しくインストールした製品も次のスキャンで一覧に加わります。公式版との比較は、カタログにその製品・世代・形式の取得方法がある場合に行います。AAX・CLAP のローカル版が製品の公式版と対応するか不明な場合は「要確認」です。
 - 公式サイトの形式や製品別の配布情報を特定できない場合は「要確認」です。取得失敗だけで、以前に確認できた更新状態を消しません。
@@ -28,6 +29,19 @@ macOS に導入された AU・VST2・VST3・AAX・CLAP プラグインを形式�
 ライブラリで「削除モード」を押すと、検索・形式・メーカーの開閉状態を引き継いで選択できます。製品全体、または使わない形式だけにチェックを入れ、「ゴミ箱に移す…」で対象と残る形式を確認します。保護された項目は Finder を前面に出してまとめて依頼し、必要な認証は macOS が行います。結果はファイルごとに表示し、移動済みの項目は Finder のゴミ箱から戻せます。
 
 AAXをまとめて外すには「すべての製品」で検索を空にし、「AAX」→「削除モード」→「AAXだけをすべて選択」と進みます。閉じたメーカーも含めてAAXだけが選ばれます。「ゴミ箱に移す…」で件数とパスを確認できます。
+
+### メーカー別の管理先
+
+| メーカー | 管理アプリの公式配布先 | MyPluginManagerでの扱い | Homebrew公式Cask |
+| --- | --- | --- | --- |
+| Kazrog | [Kazrog Plugin Manager](https://kazrog.com/pages/kazrog-plugin-manager) | Avalon VT-747SPの更新先。アプリが見つからない場合は公式配布ページを開く | なし |
+| iZotope | [Boris FX Hub](https://borisfx.com/free-trial/) | 将来の統合管理先。Hub導入後も、既存製品の更新先と認証を維持する | なし |
+| Native Instruments | [Native Access](https://www.native-instruments.com/pages/native-access) | 引き続きNI製品に使用する | [`native-access`](https://formulae.brew.sh/cask/native-access) |
+| Plugin Alliance | [Plugin Alliance Installation Manager](https://support.plugin-alliance.com/hc/en-us/articles/52323608982292-Plugin-Alliance-Installation-Manager) | 引き続きPlugin Alliance製品に使用する | なし |
+
+[iZotopeの移行案内](https://support.izotope.com/hc/en-us/articles/50893974869133-How-to-install-and-activate-iZotope-products-that-use-Boris-FX-Hub)によると、Hubでは既存のiZotopeアカウントの所有製品を自動認識できません。Hubで「未認証」と表示されても、既存製品の再インストールや再認証は不要です。旧契約のPlus/ProでNative Accessを使用中の場合は、[公式の移行案内](https://support.izotope.com/hc/en-us/articles/47669768547085-iZotope-subscriptions-FAQ)に従い、その経路を維持してください。
+
+2026年12月11日に各社の配布資料と[Homebrew公式Cask一覧](https://formulae.brew.sh/cask/)を確認しました。4アプリとも、プラグインのインストール・更新を自動化する公開macOS向けCLIは確認できませんでした。Caskで導入できるのは管理アプリ本体です。
 
 ## 未登録製品をCodexで追加する
 

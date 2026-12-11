@@ -352,6 +352,10 @@ struct LibraryView: View {
             if let url = row.product.entry?.sourceURL { Link("メーカーの公式情報", destination: url) }
             if let date = row.release?.checked { Text("最終確認  " + date.formatted()) }
             if let reason = row.release?.reason { Text(reason) }
+            if row.product.vendor == "iZotope" {
+                Text("Boris FX Hubは将来の統合管理先です。ライセンス移行までは現在の更新先と認証を維持します。")
+                    .foregroundStyle(.secondary)
+            }
             if row.product.entry == nil { Text("この製品の公式配布元は未登録です。") }
         }.font(.caption).padding(.horizontal, 36).padding(.bottom, 12).frame(maxWidth: .infinity, alignment: .leading)
     }

@@ -1366,45 +1366,12 @@
     "vst2Maximum": null
   },
   {
-    "id": "audit:appleasaf",
-    "name": "Apple ASAF",
-    "vendor": "Apple",
-    "sourceURL": "https://developer.apple.com/videos/play/meet-with-apple/223/",
-    "actionURL": "https://developer.apple.com/videos/play/meet-with-apple/223/",
-    "managerName": null,
-    "bundleIDAliases": [
-      "com.Apple.Channels",
-      "com.Apple.ChannelsRenderer",
-      "com.Apple.Export",
-      "com.Apple.Object",
-      "com.Apple.ObjectRenderer",
-      "com.Apple.ObjectToScene",
-      "com.Apple.Panner",
-      "com.Apple.Scene",
-      "com.Apple.SceneRenderer"
-    ],
-    "stemAliases": [
-      "ASAF Channels Renderer",
-      "ASAF Channels",
-      "ASAF Export",
-      "ASAF Object Renderer",
-      "ASAF Object to Scene",
-      "ASAF Object",
-      "ASAF Panner",
-      "ASAF Scene Renderer",
-      "ASAF Scene",
-      "Apple ASAF"
-    ],
-    "parser": null,
-    "vst2Maximum": null
-  },
-  {
     "id": "audit:avalonvt747sp",
     "name": "Avalon VT-747SP",
     "vendor": "Kazrog",
     "sourceURL": "https://kazrog-knowledge-bas.instantdocsbase.com/help/avalon-vt-747sp-version-history",
-    "actionURL": "https://kazrog.com/account",
-    "managerName": null,
+    "actionURL": "https://kazrog.com/pages/kazrog-plugin-manager",
+    "managerName": "Kazrog Plugin Manager",
     "bundleIDAliases": [
       "com.Kazrog.Avalon747"
     ],
@@ -2714,6 +2681,38 @@
       "ASC"
     ],
     "parser": "arturia",
+    "vst2Maximum": null
+  },
+  {
+    "id": "manager:boris-fx-hub",
+    "name": "Boris FX Hub",
+    "vendor": "Boris FX",
+    "sourceURL": null,
+    "actionURL": "https://borisfx.com/free-trial/",
+    "managerName": "Boris FX Hub",
+    "bundleIDAliases": [
+      "com.borisfx.hub"
+    ],
+    "stemAliases": [
+      "Boris FX Hub"
+    ],
+    "parser": null,
+    "vst2Maximum": null
+  },
+  {
+    "id": "manager:kazrog-plugin-manager",
+    "name": "Kazrog Plugin Manager",
+    "vendor": "Kazrog",
+    "sourceURL": null,
+    "actionURL": "https://kazrog.com/pages/kazrog-plugin-manager",
+    "managerName": "Kazrog Plugin Manager",
+    "bundleIDAliases": [
+      "com.Kazrog.KazrogPluginManager"
+    ],
+    "stemAliases": [
+      "Kazrog Plugin Manager"
+    ],
+    "parser": null,
     "vst2Maximum": null
   },
   {

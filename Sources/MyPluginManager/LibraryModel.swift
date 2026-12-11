@@ -169,7 +169,10 @@ final class LibraryModel: ObservableObject {
     }
 
     func destination(_ p: Product) -> (label: String, url: URL)? {
-        guard let entry = p.entry else { return nil }
+        p.entry.flatMap { Self.destination(for: $0, managerApps: managerApps) }
+    }
+
+    static func destination(for entry: CatalogEntry, managerApps: [String: URL]) -> (label: String, url: URL)? {
         if let manager = entry.managerName, let url = managerApps[manager] {
             return (manager + "を開く", url)
         }
